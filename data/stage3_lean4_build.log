@@ -1,0 +1,37 @@
+SHA256 match: True 8a1a813840a0e4c739f957be4277cf8e769156723654d4ab673ffd0d0c02e8bb
+=== lake env lean Audit.lean rc = 0 ===
+'CarrPBHAudit.multibin_envelope_overconstraint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.multibin_envelope_sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.multibin_envelope_l2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.multibin_envelope_l2_sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.multibin_carr_l2_envelope_minkowski_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.bilinear_conservative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.pbh_merger_kernel_violates_conservativeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.pbh_merger_early_universe_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.pbh_merger_early_universe_fixed_norm_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.pbh_merger_sgwb_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.pbh_merger_halo_capture_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.pbh_merger_two_mass_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.two_moment_sandwich_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrPBHAudit.two_moment_sandwich_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== lake build Audit rc = 0 ===
+⚠ [18250/18252] Built Audit (17s)
+warning: Audit.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Audit.lean:962:0: 'CarrPBHAudit.multibin_envelope_overconstraint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:963:0: 'CarrPBHAudit.multibin_envelope_sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:964:0: 'CarrPBHAudit.multibin_envelope_l2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:965:0: 'CarrPBHAudit.multibin_envelope_l2_sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:966:0: 'CarrPBHAudit.multibin_carr_l2_envelope_minkowski_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:967:0: 'CarrPBHAudit.bilinear_conservative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:968:0: 'CarrPBHAudit.pbh_merger_kernel_violates_conservativeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:969:0: 'CarrPBHAudit.pbh_merger_early_universe_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:970:0: 'CarrPBHAudit.pbh_merger_early_universe_fixed_norm_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:971:0: 'CarrPBHAudit.pbh_merger_sgwb_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:972:0: 'CarrPBHAudit.pbh_merger_halo_capture_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:973:0: 'CarrPBHAudit.pbh_merger_two_mass_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:974:0: 'CarrPBHAudit.two_moment_sandwich_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:975:0: 'CarrPBHAudit.two_moment_sandwich_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18252] Ran Audit:irArts
+warning: Audit.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18252 jobs).

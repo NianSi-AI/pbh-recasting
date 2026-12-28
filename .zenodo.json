@@ -1,0 +1,36 @@
+{
+  "title": "Reproduction package for \"When Monochromatic Recasting Fails for Primordial Black Holes: Multi-Bin Spectroscopy and Gravitational-Wave Searches\"",
+  "upload_type": "software",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wang, Haoyu",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-9117-0842"
+    }
+  ],
+  "description": "<p>Code and derived data for comparing monochromatic and direct limits on extended primordial black hole mass functions. The package includes a 22-bin INTEGRAL/SPI response, an OGLE microlensing example, O3 and O4a binary search models, redshift-resolved detector matrices, numerical results, Lean proofs and the manuscript. Run python src/reproduce.py --pdf to regenerate the figures, numerical tables and paper offline. Full recalculation uses eight additional inputs from OGLE and LIGO. See SOURCES.md for links, attribution and input checksums. Software is MIT licensed. The manuscript and derived products are licensed under CC BY 4.0.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Primordial black holes",
+    "Dark matter",
+    "Hawking radiation",
+    "Gravitational waves",
+    "Microlensing",
+    "INTEGRAL/SPI"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/NianSi-AI/pbh-recasting",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.6505275",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

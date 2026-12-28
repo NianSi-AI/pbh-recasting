@@ -1,0 +1,726 @@
+\pdfoutput=1
+\documentclass[10pt,aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor,etoolbox,capt-of}
+\makeatletter
+\patchcmd{\@bibdataout@aps}{author="08"}{author="48"}{}{}
+\makeatother
+\usepackage{microtype}
+\usepackage[breaklinks,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-}
+
+\graphicspath{{figs/}{../figs/}}
+\input{numbers.tex}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\fmax}{f_{\max}}
+\newcommand{\fCarr}{f_{\mathrm{Carr}}}
+\newcommand{\fex}{f_{\mathrm{dir}}}
+\newcommand{\ICarr}{I_{\mathrm{Carr}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Msun}{M_\odot}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\uhat}{\hat{\mathbf{u}}}
+\newcommand{\yvec}{\mathbf{y}}
+\newcommand{\Kvec}{\mathbf{K}}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
+\newcommand{\Bf}{B_f}
+
+\begin{document}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title{When Monochromatic Recasting Fails for Primordial Black Holes: Multi-Bin Spectroscopy and Gravitational-Wave Searches}
+
+\author{Haoyu Wang}
+\email{pkuwanghaoyu@pku.edu.cn}
+\thanks{ORCID: 0009-0005-9117-0842}
+\affiliation{Independent Researcher}
+
+\date{December 24, 2026}
+
+\begin{abstract}
+Monochromatic limits on primordial black holes (PBHs) leave two questions open. In a photon search, how much do the spectra from different masses overlap? In a gravitational-wave search, which unequal-mass binaries can the detector see? We compare the direct upper limit on the fraction $f$ of dark matter in PBHs with the usual recast, the harmonic mean of monochromatic limits weighted by mass fraction. For a linear Gaussian likelihood with fixed covariance and a common one-sided likelihood-ratio threshold, we prove that the recast upper limit is at least as stringent as the direct limit, even for nonzero residuals. We fit primary Hawking emission to the 22-bin INTEGRAL/SPI spectrum of a Galactic dark matter template, assuming independent bin errors. A critical-collapse population peaking at $3.2\times10^{17}\,\mathrm{g}$ has a recast limit of $\WitnessCarr$ and a direct limit of $\WitnessDirect$. Only the recast excludes $f=1$. The error can go in either direction for mergers. For two lognormal populations of early binaries, the recast is too stringent by a factor of $\ThreeRatio$ in an O3 search model and too weak by a factor of $\FourInverse$ in an O4a subsolar search model. Holding all equal-mass limits fixed, we show that binaries with just one subsolar component can decide whether $f=0.1$ is excluded.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Can primordial black holes (PBHs) account for all of the dark matter if they form with a range of masses? Measurements of microlensing, Hawking radiation and binary mergers address different parts of that range~\cite{Green:2020jor,Carr:2026rev}. Even a narrow feature in the primordial power spectrum produces a range of black hole masses through critical collapse~\cite{Niemeyer:1997mt,Gow:2020cou}. A low-mass tail carrying little of the dark matter can supply most of the detectable photons. Whether it is possible to test such a population from a published limit curve depends on how the experiment combined those photons.
+
+Write $\psi(M)=\dd f/\dd M$ for the dark matter fraction per unit mass, $f=f_{\mathrm{PBH}}=\int\psi(M)\,\dd M$, and $\hat\psi=\psi/f$ for the normalized mass distribution. A monochromatic limit $\fmax(M)$ constrains $f$ when all PBHs have mass $M$. The prescription of Carr \textit{et al.}~\cite{Carr:2017jsz} gives
+\begin{align}
+ \ICarr[\psi]&=\int \frac{\psi(M)}{\fmax(M)}\,\dd M\leq 1,\nonumber\\
+ \fCarr[\hat\psi]&=\left[\int \frac{\hat\psi(M)}{\fmax(M)}\,\dd M\right]^{-1}.
+ \label{eq:carr12}
+\end{align}
+For a single count proportional to $f$, the integral adds the counts from each mass in units of the threshold.
+
+Consider instead a spectrometer with two independent Gaussian bins and zero residuals. Suppose the monochromatic limit is $0.80$ at each of two masses. An equal mixture has the same limit if both masses illuminate the same bin. If they illuminate separate bins, each contributes half the signal, and the sum of the squared signals falls by a factor of two. The limit rises to $0.80\sqrt{2}\simeq\ToyLimit$. With the same two input limits the joint fit now allows $f=1$.
+
+In a binary search the same ambiguity can work in the opposite direction. A search for a subsolar object can detect a pair with masses $0.8$ and $1.2\,\Msun$ while rejecting a pair of two $1.2\,\Msun$ objects. Equation~\eqref{eq:carr12} then assigns no weight to the heavier component. Mixed pairs can then push the count above threshold.
+
+The domain of the reciprocal integral has been studied in detail~\cite{Green:2016xgy,Kuhnel:2017pwq,Bellomo:2017zsr}. Carr \textit{et al.}~\cite{Carr:2017jsz} showed in Appendix~A why a curve formed by combining limits in quadrature can give too stringent a bound. Poulter \textit{et al.}~\cite{Poulter:2019} compared approximate and direct cosmic microwave background constraints on evaporating PBHs. For gravitational waves (GWs), Raidal \textit{et al.}~\cite{Raidal:2017} compared extended and recast limits from a stochastic background. Lehmann \textit{et al.} showed why the diagonal of a quadratic kernel is insufficient~\cite{Lehmann:2018ejc} and studied unequal-mass binaries~\cite{Lehmann:2021}.
+
+We keep the data model and threshold fixed within each comparison and change how masses are combined. Our measure of the difference is the ratio
+\begin{equation}
+ \Bf=\fex/\fCarr,
+ \label{eq:ratio}
+\end{equation}
+where $\fex$ follows from the likelihood or expected count for the whole population. A ratio above unity means the recast can exclude an allowed population. A ratio below unity means it can miss an exclusion. We derive the sign for a Gaussian likelihood, measure how spectral overlap changes after fitting the continuum, and identify the mass and abundance scalings that set the sign for a binary population. When counts are nonmonotonic, we give the intervals allowed by the threshold.
+
+\section{How signals add across bins}\label{sec:linear}
+\subsection{Combining limits across channels}\label{sec:norms}
+
+For $n$ linear channels let $v_i(M)=1/f_{\max,i}(M)\ge0$ be the response divided by the corresponding threshold, and write $I_i=\int\psi v_i\,\dd M$. For a single total count all channels share the same count threshold. Summing $v_i$ and then integrating gives exactly $\sum_i I_i$. A plot showing the most stringent limit at each mass instead uses $v_{\rm env}=\max_i v_i$. The leading channel can change with mass.
+
+Denote the integral of $\psi v_{\rm env}$ by $I_{\rm env}$ and put $I_{\ell_\infty}=\max_i I_i$ and $I_{\ell_2}=(\sum_i I_i^2)^{1/2}$. Applying each limit separately requires $I_{\ell_\infty}\le1$. If the analysis combines the channels in quadrature, the requirement is $I_{\ell_2}\le1$. The sharp bounds are
+\begin{align}
+ I_{\ell_\infty}\le I_{\rm env}&\le n I_{\ell_\infty},\label{eq:linf_bounds}\\
+ n^{-1/2} I_{\ell_2}\le I_{\rm env}&\le \sqrt n\,I_{\ell_2}.\label{eq:linf_l2_bounds}
+\end{align}
+For example, $n$ identical responses give $I_{\rm env}=I_{\ell_2}/\sqrt n$. Disjoint responses receiving equal contributions give the opposite endpoint. If the published inverse limit is already $(\sum_i v_i^2)^{1/2}$, integrating it gives
+\begin{equation}
+ I_{\ell_2}\le I_{{\rm Carr},\ell_2}\le\sqrt n\,I_{\ell_2}.
+ \label{eq:l2_minkowski}
+\end{equation}
+The lower bound follows from the triangle inequality~\cite{Carr:2017jsz}. Appendix~\ref{app:proofs} gives the full argument. These comparisons assume a specified rule for combining channels. The curves alone cannot tell us how experiments shared systematic errors or chose their confidence levels.
+
+\subsection{Spectral overlap}\label{sec:whitened}
+
+Let $\mathbf d$ be a spectrum after subtraction of a fixed background, $\Sigma$ its positive definite covariance and $\Kvec(M)$ the signal for $f=1$ at a single mass. In units where the noise covariance is the identity, the data and response are
+\begin{equation}
+ \yvec=\Sigma^{-1/2}\mathbf d,\qquad \uvec(M)=\Sigma^{-1/2}\Kvec(M).
+ \label{eq:whitened_def}
+\end{equation}
+One vector describes the whole population,
+\begin{align}
+ -2\ln\mathcal L(f)&=\|\yvec-f\uvec[\hat\psi]\|^2+\mathrm{const},\nonumber\\
+ \uvec[\hat\psi]&=\int\hat\psi(M)\uvec(M)\,\dd M.
+ \label{eq:exact_gauss_ll}
+\end{align}
+For a background-only data set with no noise fluctuation (Asimov data, $\yvec=0$), the upper limit at a fixed $\Delta\chi^2=d>0$ is $\sqrt d/\|\uvec[\hat\psi]\|$. The monochromatic curve thus measures the length of each response vector. The direction specifies which bins carry the signal.
+
+For masses with nonzero response define $\uhat=\uvec/\|\uvec\|$ and the overlap
+\begin{equation}
+ \rho(M,M')=\uhat(M)\cdot\uhat(M').
+ \label{eq:rho_def}
+\end{equation}
+The relevant mass distribution for the comparison is weighted by sensitivity,
+\begin{equation*}
+ \pi(M)=\frac{\hat\psi(M)\|\uvec(M)\|}{\int\hat\psi(M')\|\uvec(M')\|\,\dd M'}.
+\end{equation*}
+Squaring the length of the average unit vector gives
+\begin{align}
+ \bar\rho &=\iint\pi(M)\pi(M')\rho(M,M')\,\dd M\,\dd M',\nonumber\\
+ \Bf^{\rm Asimov}&=\bar\rho^{-1/2}\ge1.
+ \label{eq:asimov_overlap}
+\end{align}
+Equality requires a common direction almost everywhere under $\pi$. Exact cancellation gives no finite direct limit.
+
+We use a lognormal mass fraction with $\ln(M/M_c)$ distributed as $\mathcal N(0,\sigma^2)$. For small $\sigma$, the leading effect depends on how fast the response rotates,
+\begin{align}
+ \Bf^{\rm Asimov}&=1+\tfrac12\sigma^2\kappa^2(M_c)+\mathcal O(\sigma^4),\nonumber\\
+ \kappa(M)&=\left\|\frac{\dd\uhat(M)}{\dd\ln M}\right\|.
+ \label{eq:curvature_law}
+\end{align}
+Even a steep limit curve can have $\kappa=0$. Only changes in the relative photon yields across bins rotate the response.
+
+\subsection{The sign with observed residuals}\label{sec:sign}
+
+In an observed spectrum, fluctuations about the background change the size of the error. Its sign still follows from the geometry of the accepted signals.
+
+\begin{theorem}\label{thm:observed}
+For fixed data $\yvec$ and covariance in Eq.~\eqref{eq:exact_gauss_ll}, use a common one-sided likelihood-ratio threshold $d>0$ and fit $f$ on $[0,\infty)$. Then $\fCarr\le\fex$ for every nonnegative normalized mixture with integrable response, allowing $+\infty$ for an unbounded limit.
+\end{theorem}
+\begin{proof}
+For a trial signal vector $\mathbf v=f\uvec$, test the trial abundance against the best fit at or below it. If the best fit over $f\ge0$ exceeds the trial value, the test accepts automatically. Otherwise it is the usual upper-limit test. Its acceptance region $A$ consists of the vectors satisfying
+\begin{align}
+ \|\yvec-\mathbf v\|^2-\|\yvec-\lambda\mathbf v\|^2
+ &= (1-\lambda^2)\|\mathbf v\|^2 \nonumber\\
+ &\quad-2(1-\lambda)\yvec\cdot\mathbf v\le d
+ \label{eq:convex}
+\end{align}
+for every $0\le\lambda\le1$. Each inequality defines a closed convex set. Their intersection $A$ is closed and convex. Since $d>0$, it contains a ball about the origin. Along a population's signal direction the upper limit is
+\begin{equation*}
+ \fex=\sup\{f\ge0:f\uvec[\hat\psi]\in A\}\in(0,+\infty].
+\end{equation*}
+
+Each nonzero response gives a finite $\fmax(M)$ whose signal lies in $A$. By Eq.~\eqref{eq:carr12} the measure
+\begin{equation*}
+ \dd\mu(M)=\fCarr\,\frac{\hat\psi(M)}{\fmax(M)}\,\dd M
+\end{equation*}
+has unit mass whenever the recast limit is finite. The average of the accepted signals $\fmax(M)\uvec(M)$ under this measure is $\fCarr\uvec[\hat\psi]$. Convexity therefore guarantees acceptance at the recast limit. Zero responses carry no weight in $\mu$. If all responses vanish almost everywhere under $\hat\psi$, both limits are infinite.
+\end{proof}
+
+The proof uses the same data, covariance and threshold for all masses. Capping each monochromatic limit at $f=1$ before taking the integral changes the weights. A posterior quantile also uses a different construction. We retain formal limits greater than one and test the physical endpoint separately.
+
+\subsection{Fitting the background}\label{sec:projection}
+
+A continuum fit can absorb part of a broad signal even when it leaves a narrow feature almost intact. Let the columns of $B$ be whitened background templates and put $\mathbf r=\yvec-f\uvec[\hat\psi]$. Free linear amplitudes remove the component in the column space of $B$. With $P_B=BB^+$, where $B^+$ is the pseudoinverse, one obtains
+\begin{subequations}\label{eq:nuisance_proj}
+\begin{equation}
+ \min_{\boldsymbol\theta}\|\mathbf r-B\boldsymbol\theta\|^2
+ =\|(\mathbf I-P_B)\mathbf r\|^2.
+ \label{eq:nuisance_uncon}
+\end{equation}
+A centered Gaussian prior with covariance $\Sigma_\theta\succ0$ gives
+\begin{align}
+ \min_{\boldsymbol\theta}\big\{\|\mathbf r-B\boldsymbol\theta\|^2
+   &+\boldsymbol\theta^\top\Sigma_\theta^{-1}\boldsymbol\theta\big\}
+ =\|Q^{1/2}\mathbf r\|^2,\nonumber\\
+ Q&=(\mathbf I+B\Sigma_\theta B^\top)^{-1}.
+ \label{eq:nuisance_prior}
+\end{align}
+\end{subequations}
+Both results follow by solving the linear normal equations. Apply the same map to the data and to every response column. The square root matters for a finite prior because the squared norm of $Q\mathbf r$ would insert $Q^2$ into the likelihood. Theorem~\ref{thm:observed} applies to both maps. Under free projection, nonzero columns can cancel in the mixture, giving $\fex=+\infty$ even when $\fCarr$ is finite. If a slope varies or an amplitude hits a bound, the effective templates can change with $f$. A local projection then describes only small perturbations around the chosen continuum.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{spi_limits.pdf}
+ \caption{The SPI bound depends on how the photons are distributed across bins. (a) In the shaded mass range the recast excludes $f=1$ and the direct fit allows it. The two dots compare the same critical-collapse spectrum at $M_p=3.2\times10^{17}\,\mathrm{g}$. (b) Each circle gives the ratio of limits at the mass where the direct fit reaches $f=1$. Each diamond uses the corresponding boundary for zero residuals, which can occur at a different mass. The labels denote the shapes in Table~\ref{tab:spi}.}
+ \label{fig:spi_limits}
+\end{figure*}
+
+\section{Photons and microlensing events}\label{sec:spi}
+\subsection{An exclusion boundary in the SPI spectrum}\label{sec:spi_emf}
+
+The temperature of a Schwarzschild black hole varies as $M^{-1}$. Lowering the mass shifts the emission to higher photon energies and increases the photon yield per unit dark matter mass. In a broad population, the masses that produce most of the counts in the hard bins can therefore lie well below the mass at the peak.
+
+The SPI spectrometer on the \textit{International Gamma-Ray Astrophysics Laboratory} (INTEGRAL) measures both the spectrum and the spatial distribution of emission from the inner Galaxy~\cite{Berteaud:2022tws,Siegert:2021}. We first use the component extracted with a Navarro--Frenk--White (NFW) dark matter template. After omitting the two lowest bins, we fit the remaining 22 with primary Hawking photons and a diagonal covariance constructed from the quoted statistical errors. Appendix~\ref{app:calib_spi} describes the normalization and a comparison with the published total-spectrum constraint.
+
+For a standard critical-collapse spectrum, take
+\begin{equation}
+ M\hat\psi(M)\propto
+ (M/M_p)^{1+1/\gamma_c}\exp[-(M/M_p)^{1/\gamma_c}],
+ \label{eq:cc}
+\end{equation}
+with $\gamma_c=0.36$~\cite{Niemeyer:1997mt,Gow:2020cou}. Here $M_p$ is the mode of $\hat\psi$ per unit mass. We specify the distribution today and use the same monochromatic response columns at every trial $M_p$. The direct fit and the recast both use $d=2.705543$ for a nominal one-sided 95\% limit.
+
+At $M_p=3.2\times10^{17}\,\mathrm{g}$, the recast gives $\fCarr=\WitnessCarr$ and the direct fit gives $\fex=\WitnessDirect$ [Fig.~\ref{fig:spi_limits}(a)]. As $M_p$ increases, the direct limit reaches unity at $\StdDirect\times10^{17}\,\mathrm{g}$ and the recast at $\StdCarr\times10^{17}\,\mathrm{g}$. At the first crossing the direct limit exceeds the recast by $\StdExcess\%$. The limit rises steeply enough with $M_p$ that the corresponding shift in mass is only $\StdShift\%$. Applying a cubic Hawking mass-loss law to the initial spectrum leaves $B_f=\StdB$ at the direct crossing to four significant figures (Appendix~\ref{app:shapes}).
+
+\begin{table}[!ht]
+ \caption{SPI component limits. $M_{\rm dir}$ and $M_{\rm Carr}$ are the scale masses in units of $10^{17}\,\mathrm{g}$ at which the respective observed limits reach unity. $B_f$ is evaluated at $M_{\rm dir}$ and $B_{\rm A}$ at the direct Asimov boundary. The last column gives $M_{\rm Carr}/M_{\rm dir}$. LN labels give $\sigma$, GCC and SLN labels give $\Delta$.}
+ \label{tab:spi}
+ \renewcommand{\arraystretch}{1.16}
+ \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+ \toprule
+ Shape & $M_{\rm dir}$ & $M_{\rm Carr}$ & $B_f$ & $B_{\rm A}$ & Shift\\
+ \midrule
+ \input{spirows.tex}\\
+ \bottomrule
+ \end{tabular*}
+
+\end{table}
+
+Table~\ref{tab:spi} compares standard critical collapse (Std.\ CC) with lognormals (LN), a truncated power law (PL) and four fits to spectra from peaks of different widths $\Delta$ in the primordial power spectrum~\cite{Gow:2020cou,Gorton:2024cdm}. The fits use generalized critical collapse (GCC) or skew lognormals (SLN). Appendix~\ref{app:shapes} defines their mass scales. Our limits use primary photons alone. The bound used by Gorton and Green~\cite{Gorton:2024cdm} also includes positron annihilation~\cite{Korwar:2023kpy}.
+
+For the five collapse and inflation spectra, $B_f-1$ ranges from $\BiasLow\%$ to $\BiasHigh\%$ at the respective direct crossings. For comparison, Berteaud \textit{et al.}~\cite{Berteaud:2022tws} integrate over a $95^\circ\times95^\circ$ field, diluting the contribution of the Galactic center. Relative to NFW, a cuspier halo tightens their limits by $\CuspShift\%$ and a cored halo loosens them by $\CoreShift\%$. The fractional increase over the recast is $\ShapeLow$ to $\ShapeHigh$ times the larger of these shifts. The separate $\sim\LocalDensity\%$ uncertainty in the local dark matter density rescales both limits together and cancels in their ratio at fixed mass distribution.
+
+For critical collapse, $B_f$ is nearly the same at the observed and Asimov crossings [Fig.~\ref{fig:spi_limits}(b)]. The low-mass tail illuminates bins in which the peak is faint [Fig.~\ref{fig:overlap}(a)], giving $\bar\rho=\StdRho$ at the observed boundary. For broad skew lognormals the observed and Asimov ratios separate.
+
+\subsection{How much of the signal looks like a continuum?}
+
+In the same energy bins, the total spectrum includes bright astrophysical backgrounds. To isolate the effect of fitting the continuum, we keep the total-spectrum errors fixed and apply the projection in Eq.~\eqref{eq:nuisance_uncon}. The seven columns describe two continua and their shape derivatives, the annihilation line, the positronium continuum and a combined nuclear-line template. We evaluate the shape derivatives at an exponential cutoff of $5.8\,\mathrm{keV}$ and a power-law index of $-1.24$.
+
+At $M_c=10^{17}\,\mathrm{g}$ and $\sigma=\PeakSigma$, the unprojected total spectrum gives $B_f^{\rm Asimov}=\PeakFixed$. Removing the background directions gives $\PeakProjected$ [Fig.~\ref{fig:overlap}(b)]. The narrow responses leave distinct residuals after projection. Their residuals can have opposite signs in a given bin and cancel when masses are mixed. Consequently the mixed spectrum loses a larger fraction of its length than the typical monochromatic spectrum does.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{spi_overlap.pdf}
+ \caption{Why masses in the low-mass tail matter. (a) The bright band shows pairs that illuminate much the same SPI bins. The dotted, solid and dashed contours give $\rho=0.9$, $0.5$ and $0.2$. At the observed standard critical-collapse boundary the dot marks $M=M'=M_p$. The orange bar spans the 10th to 90th percentiles of $\pi$ along the mass axis $M$. Its low-mass end reaches bins poorly traced by the peak. (b) The dotted curve follows the NFW result for small widths. The two total-spectrum curves use identical noise and photon spectra. Projecting out the continuum explains their separation.}
+ \label{fig:overlap}
+\end{figure*}
+
+A local projection cannot tell us whether $f=1$ is excluded when the continuum readjusts over a large range. We therefore refit the amplitudes, cutoff and spectral index for every trial abundance, including those used to construct the monochromatic curve. We constrain the positronium fraction to its physical range. To separate the effects of annihilation and continuum modeling we repeat the fit with a more restricted continuum and, separately, with independent line and positronium amplitudes (Appendix~\ref{app:calib_spi}). In Table~\ref{tab:profiles} we report
+\begin{equation}
+ D_1=\chi^2_{\rm prof}(1)-\min_{0\le f\le1}\chi^2_{\rm prof}(f).
+ \label{eq:physical}
+\end{equation}
+At $u=17.50$ both methods exclude $f=1$ for all three background models.
+\begin{table}[!ht]
+ \caption{Total SPI spectrum for a lognormal with $\sigma=1$ and $u=\log_{10}(M_c/\mathrm{g})$. Both limits use the background treatment in that row. $D_1$ compares $f=1$ with the best fit on $[0,1]$. We allow $f>1$ when finding the upper limits.}
+ \label{tab:profiles}
+ \renewcommand{\arraystretch}{1.16}
+ \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+ \toprule
+ Background & $u$ & $\fCarr$ & $\fex$ & $B_f$ & $D_1$\\
+ \midrule
+ \input{profrows.tex}\\
+ \bottomrule
+ \end{tabular*}
+
+\end{table}
+
+At $u=17.95$ the direct fit prefers the physical endpoint and only the recast excludes it. Yet the two limits differ most at $u=17.50$, by nearly an order of magnitude in the default fit. At the higher mass, the smaller discrepancy changes the dark matter conclusion because the two limits fall on opposite sides of unity.
+
+\subsection{A comparison with microlensing}\label{sec:ogle}
+
+In microlensing the Einstein crossing time $t_E$ scales as $\sqrt M$ at fixed lens distance and transverse speed. Both the distance and the speed vary, so even a monochromatic population produces events over a range of timescales~\cite{Griest:1990vu,Green:2026microlensing}. A bin that receives events from several masses can retain much of its sensitivity when they are mixed.
+
+We examine the overlap using the distribution of event durations in the 20-year Optical Gravitational Lensing Experiment (OGLE) sample toward the Large Magellanic Cloud (LMC)~\cite{Mroz:2024mse,Mroz:2024wag}.
+
+Let $n_j$ be the observed count in bin $j$, $b_j$ the expected foreground, and $k_j$ the predicted detected PBH count for $f=1$. For independent Poisson bins of mean $b_j+fk_j$ and a flat prior on $f\ge0$, the posterior is
+\begin{equation}
+ p(f\mid\mathbf n)\propto e^{-f\sum_j k_j}
+          \prod_j(b_j+fk_j)^{n_j}.
+ \label{eq:ogle}
+\end{equation}
+With no events the 95th percentile is $-\ln(0.05)/\sum_j k_j$. Only the total signal matters and the reciprocal integral is exact. A single event in bin $j$ introduces a factor $b_j+fk_j$. Moving signal out of that bin now changes the limit even at fixed total count. If the expected foreground there is high, the factor varies little over the allowed range of $f$. If it is low, the same event can substantially increase the upper limit. For the observed sample we expand the product and integrate the resulting finite mixture of gamma densities (Appendix~\ref{app:ogle}).
+
+We hold the PBH response fixed and change the stellar foreground. We first fit a timescale distribution to the same 13 events used in Eq.~\eqref{eq:ogle} and condition on that foreground. The median absolute fractional difference from the published monochromatic limits is $\OgleMedian\%$ (Appendix~\ref{app:ogle}). For widths $\sigma=(0.5,1,2.5)$ the largest $B_f$ on our finite grid of central masses is $(\OgleEmp)$. We also approximate the detected foregrounds for two Milky Way stellar disks, each including LMC self-lensing~\cite{Mroz:2024mse}. Using their expected counts and timescale ranges gives $(\OgleLow)$ and $(\OgleHigh)$. The PBH halo is the same in all three calculations. The rate assigned to ordinary lenses changes the weight of a PBH signal in each occupied bin. Even at a fixed width, a single foreground gives little guidance on how accurate the recast will be for another.
+
+\section{What a binary search measures}\label{sec:gw_theory}
+\subsection{A test for a fixed pair response}
+
+For a fixed symmetric nonnegative kernel $K_2$ and independent draws from a mass distribution, consider
+\begin{equation}
+ R_{\rm exact}[\psi]=\iint\psi(m_1)\psi(m_2)K_2(m_1,m_2)\,\dd m_1\dd m_2.
+ \label{eq:quadratic}
+\end{equation}
+The kernel includes any fixed selection weights. A threshold $R_{\rm th}$ gives $\fmax(m)=[R_{\rm th}/K_2(m,m)]^{1/2}$, with zero inverse limit wherever the diagonal vanishes. Squaring the reciprocal integral replaces every unequal-mass element by the geometric mean of the corresponding diagonal elements. The replacement bounds the rate from above for every population precisely when
+\begin{equation}
+ K_2(m_1,m_2)\le\sqrt{K_2(m_1,m_1)K_2(m_2,m_2)}
+ \label{eq:iff_criterion}
+\end{equation}
+for every pair. A violation is detected by placing mass at just those two points (Appendix~\ref{app:proofs}). In fact, if the diagonal entries are unity and the cross term is $L$, an equal mixture has rate $(1+L)/2$ at $f=1$. There is no finite upper bound from that diagonal alone over arbitrary nonnegative kernels.
+
+For $K_2=K_0(m_1m_2)^a(m_1+m_2)^b$ with $K_0>0$, the ratio of a pair element to its geometric estimate is
+\begin{equation}
+ \left(\frac{m_1+m_2}{2\sqrt{m_1m_2}}\right)^b
+ =\left[\cosh\!\left(\tfrac12\ln\frac{m_1}{m_2}\right)\right]^b .
+ \label{eq:amgm_ratio}
+\end{equation}
+If $b>0$ all unequal pairs exceed the estimate. In this quadratic model the recast therefore gives too weak an abundance limit for any distribution with nonzero width.
+
+\subsection{When the abundance scaling changes the sign}
+
+Before suppression, the early-Universe merger rate scales as $f^{53/37}$~\cite{Raidal:2018bbj,Hutsi:2020sol}. We can keep the same mass kernel and vary the abundance exponent $p>0$,
+\begin{align}
+ R_{\rm exact}[f\hat\psi]&=f^p K_0\iint\hat\psi(m_1)\hat\psi(m_2)\nonumber\\
+ &\quad\times(m_1m_2)^a(m_1+m_2)^b\,\dd m_1\dd m_2 .
+ \label{eq:power}
+\end{align}
+In this subsection the exponents include any power-law detector weighting. Define $R_{{\rm Carr},p}=R_{\rm th}\ICarr^p$ using the monochromatic limit calculated with the same $p$. For a lognormal and a standard normal variate $Z$,
+\begin{align}
+ \frac{R_{\rm exact}}{R_{{\rm Carr},p}}
+ &=\exp\!\left[\frac{p-2}{4p}(2a+b)^2\sigma^2\right]\nonumber\\
+ &\quad\times\mathbb E\left[\cosh^b\!\left(\frac{\sigma Z}{\sqrt2}\right)\right].
+ \label{eq:general_p_law}
+\end{align}
+The abundance ratio $\Bf$ is the $-1/p$ power of this expression. Two effects compete. The second factor rewards unequal masses for $b>0$. The first reflects how quickly the equal-mass rate varies with mass. When $p<2$, a steep diagonal can give the most sensitive masses enough weight to offset this enhancement.
+
+At $p=2$ the exponential equals unity. Consider late gravitational capture with a fixed distribution of halos, relative velocities and clustering as $f$ varies~\cite{Bird:2016dcv}. The number of PBHs per mass interval is proportional to $f\hat\psi(m)\,\dd m/m$. Multiplying two such densities by the capture cross section, proportional at fixed speed to $(m_1m_2)^{2/7}(m_1+m_2)^{10/7}$~\cite{Lehmann:2018ejc}, gives $(a,b)=(-5/7,10/7)$ for the rate. A stochastic GW background weights each capture by the inspiral energy spectrum. The extra mass factor is $\mathcal M^{5/3}=(m_1m_2)(m_1+m_2)^{-1/3}$, where $\mathcal M$ is the chirp mass. Hence $(a,b)=(2/7,23/21)$.
+
+For $\sigma=2$ the rate ratios are $\HaloRate$ for capture and $\BackRate$ for the inspiral background. The corresponding factors in the abundance limit are $\HaloAbun$ and $\BackAbun$. These examples assume the same frequency band samples the inspiral for all relevant masses. A halo cutoff that depends on $f$ changes the abundance law~\cite{Bird:2016dcv}. For comparison, the kernel printed in Eq.~(4.7) of Ref.~\cite{Lehmann:2018ejc} has $a=-5/7$ and a coefficient containing $f$, held fixed there. Our value of $a$ follows from retaining the factor $m_1m_2$ in the emitted energy with the mass-fraction measure. At $p=2$ this difference affects the rate but cancels in Eq.~\eqref{eq:general_p_law}.
+
+For $0<p<2$ and $b>0$, setting $B_f=1$ gives a critical diagonal slope $|2a+b|=d_{\rm crit}$ with
+\begin{equation}
+ d_{\rm crit}^2(\sigma)=\frac{4p}{(2-p)\sigma^2}
+ \ln\mathbb E\!\left[\cosh^b\!\left(\frac{\sigma Z}{\sqrt2}\right)\right].
+ \label{eq:dcrit_sigma}
+\end{equation}
+A slope above this boundary gives $B_f>1$. The zero-width limit of the boundary is $\sqrt{pb/(2-p)}$. For $0<b<1$ it decreases strictly to $\sqrt b\,d_{\rm crit}(0)$ (Appendix~\ref{app:proofs}).
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{gw_sign.pdf}
+ \caption{Two ways to change the sign of the recast error. (a) For each color compare the dashed slope with the solid boundary. Above the boundary the recast is too stringent. Weighting by the local inspiral volume changes both quantities. (b) Each line follows one lognormal population as suppression is added to the rate. The O3 model uses $(x,\sigma)=(1,1)$ and a count threshold of 60. The O4a model uses $(1/24,61/180)$ and $\ln 10$, where $x=\log_{10}(M_c/\Msun)$. Each point uses its own monochromatic calculation.}
+ \label{fig:gw_sign}
+\end{figure*}
+
+The intrinsic rate of unsuppressed early binaries has $a=-34/37$ and $b=36/37$, giving a slope of $32/37$. At low redshift, if the detector sees only inspiral across its sensitive band, the horizon scales as $\mathcal M^{5/6}$. Weighting the rate by the volume $\propto\mathcal M^{5/2}$ changes the exponents to $(43/74,35/74)$ and the slope to $121/74$. The intrinsic slope lies below its boundary and the weighted slope above its own [Fig.~\ref{fig:gw_sign}(a)]. Merger and ringdown enter the band at large masses. The actual selection then depends on both masses in a way that a single power of chirp mass cannot describe.
+
+\begin{table*}[t]
+ \caption{Abundance limits for the two populations in Fig.~\ref{fig:gw_sign}(b). Starting from the unsuppressed rate, we add disruption at formation and then at late times. Row four evaluates late disruption today. Row five restores redshift evolution and requires $q\ge0.25$. Each count crosses its threshold once.}
+ \label{tab:gw}
+ \renewcommand{\arraystretch}{1.16}
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+ \toprule
+ &\multicolumn{3}{c}{O3 model, $x=1$, $\sigma=1$} & \multicolumn{3}{c}{O4a model, $x=1/24$, $\sigma=61/180$}\\
+ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ Rate and selection & $\fCarr$ & $\fex$ & $B_f$ & $\fCarr$ & $\fex$ & $B_f$\\
+ \midrule
+ \input{gwrows.tex}\\
+ \bottomrule
+ \end{tabular*}
+
+\end{table*}
+
+\subsection{Two models of early-binary searches}\label{sec:gw_lvk}
+
+We calculate expected detections from noise curves for the third observing run (O3) and for the first part of the fourth run (O4a) of the ground-based GW network. The thresholds, populations and selection differ between the models. To isolate a physical effect we vary one ingredient within a given search.
+
+Let $m_1,m_2$ denote numerical source masses in solar units, $m_t=m_1+m_2$, $q=\min(m_1,m_2)/\max(m_1,m_2)$ and $\tau=t(z)/t(0)$, where $t$ is cosmic time. For the unperturbed early-binary channel we adopt the rate fit of Refs.~\cite{Raidal:2018bbj,Hutsi:2020sol}. Write $A=1.6\times10^6\,\mathrm{Gpc}^{-3}\,\mathrm{yr}^{-1}$ and let $\mathcal D$ be the accepted domain of mass pairs. Then
+\begin{align}
+ N(f)&=A f^{53/37}\iint_{\mathcal D}\dd m_1\dd m_2\,\hat\psi(m_1)\hat\psi(m_2)\nonumber\\[-2pt]
+ &\quad\times \frac{m_t^{36/37}}{(m_1m_2)^{34/37}}\,
+ S_1(m_t,f,\hat\psi)\,\mathcal V_{12}(f),
+ \label{eq:counts}\\
+ \mathcal V_{12}(f)&=T\int\frac{\dd V_c}{\dd z}
+ \frac{P_{\rm det}(m_1,m_2,z)}{1+z}\nonumber\\
+ &\quad\times\tau^{-34/37} S_2(f\tau^{0.44})\,\dd z .
+ \label{eq:vt}
+\end{align}
+Here $T$ is the exposure, $V_c$ the comoving volume and $P_{\rm det}$ the detection probability averaged over angles. The time dilation factor converts a source-frame rate into counts per observer time.
+
+The first suppression factor describes how nearby objects and density perturbations affect binary formation. The expected number of neighboring PBHs depends on the whole population through
+\begin{equation}
+ \bar N_y=\frac{m_t}{\langle m\rangle_N}\frac{f}{f+\sigma_M},
+ \qquad \sigma_M=0.004,
+ \label{eq:neighbors}
+\end{equation}
+and $S_1$ contains $\exp(-\bar N_y)$. The mean is weighted by \emph{number}. A lognormal mass fraction gives a mean of $M_c\exp(-\sigma^2/2)$ in solar units. For a monochromatic population of mass $m$ it is simply $m$. A heavy pair in a broad distribution can have many more neighbors than the same pair in a monochromatic population. The recast loses this dependence on the surrounding population.
+
+Encounters in larger structures can disrupt binaries long after formation. For this second effect we follow Ref.~\cite{Hutsi:2020sol}, Eq.~(2.7),
+\begin{align}
+ S_2(u)&=\min[1,s(u)],\nonumber\\
+ s(u)&=0.0096\,u^{-0.65}\exp[0.03(\ln u)^2].
+ \label{eq:suppression}
+\end{align}
+Because $S_2$ changes along the line of sight, we integrate it inside Eq.~\eqref{eq:vt} in the main calculation. Its decline with abundance can make $N(f)$ grow slowly. A modest change in the predicted rate can then require a large change in $f$ to reach the threshold.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{gw_pairs.pdf}
+ \caption{Information carried by unequal pairs. (a) Removing all binaries with one component above $1\,\Msun$ preserves the O4a equal-mass limits. The dots at $f=0.1$ fall on opposite sides of the count threshold. The diamond is the count on the blue curve at the shared recast limit. (b) For the fixed O3 kernel, the blue curve shows the fractional error of the two-moment upper estimate for a single pair. At $q=0.1$ the black square includes the equal-mass terms of a two-mass population as well, reducing the underestimate. The open diamond is a different mixture, $(\PairLo,\PairHi)\,\Msun$, just inside the calibrated range. The gray region indicates waveform extrapolation.}
+ \label{fig:gw_pairs}
+\end{figure*}
+
+Our O3 model accepts both component masses between $10^{-1}$ and $10^{2.5}\,\Msun$. We choose 60 expected detections as a numerical reference for a population of stellar-mass binaries. The O4a model requires both masses in $[0.2,10]\,\Msun$, at least one at or below $1\,\Msun$ and $q\ge0.1$. This gives an L-shaped domain in the source-mass plane. The threshold $\ln 10$ is the 90\% Poisson limit for zero detections with no background. A sharp source-mass cut approximates one feature of the subsolar search. The actual LIGO--Virgo--KAGRA (LVK) template bank uses detector masses, and injections also measure sensitivity beyond nominal cuts~\cite{LVK:2026o4a}. Appendix~\ref{app:calib_gw} tests the mass convention and gives the detector model.
+
+For every choice of rate law we solve $N(f)=N_{\rm th}$ on $0<f\le1$ for both the monochromatic and extended distributions. In the merger calculation we assign zero inverse limit to masses without a physical monochromatic crossing, including masses outside the diagonal selection. We leave all probability outside the accepted mass domain in the parent population when computing its moments. This convention keeps only limits reachable for $f\le1$.
+
+Figure~\ref{fig:gw_sign}(b) and Table~\ref{tab:gw} follow two examples with $x=\log_{10}(M_c/\Msun)$. For the O3 model at $(x,\sigma)=(1,1)$ the recast nearly agrees with the direct calculation before suppression. Including $S_1$ moves the direct limit above the recast. The difference grows when $S_2$ weakens the rate at the abundances required by the extended population. At the final $\fCarr$, the population produces $\ThreeAtCarr$ expected detections against a threshold of 60. The abundance must increase by a factor of $\ThreeRatio$ to reach the threshold. The mean logarithmic slope of the count between these limits is only $\ln[N_{\rm th}/N(\fCarr)]/\ln B_f=\MeanSlope$. If the count continued to grow as $f^{53/37}$ from its value at $\fCarr$, a factor of just $\BareFactor$ in abundance would make up the shortfall. The much larger shift comes from the slow rise of the suppressed rate as the population enters the regime of efficient late disruption.
+
+For this O3 population, multiplying $T$ by factors of $(\ExposureSteps)$ at fixed noise and count threshold gives $B_f=(\ExposureRatios)$. At the longest exposure, $\fex=\DeepDirect\times10^{-5}\ll\sigma_M$ and $e^{-\bar N_y}$ approaches unity for fixed masses. As the count approaches an $f^2$ law (Appendix~\ref{app:calib_gw}), the enhancement of unequal pairs in Eq.~\eqref{eq:amgm_ratio} can dominate. The reversal in this model relies on waveform extrapolation. Keeping only pairs with $q\ge0.25$ at the same exposure gives $B_f=\DeepCut$.
+
+For O4a at $(x,\sigma)=(1/24,61/180)$ the recast is too weak with or without suppression. Including both factors gives $\fCarr/\fex=\FourInverse$. To isolate the cause we remove just the pairs with one mass above $1\,\Msun$. This preserves the entire subsolar square, all equal-mass limits and the original population, noise and suppression. At $f=0.1$, the count falls from $\FourCount$ to $\LowCount$ [Fig.~\ref{fig:gw_pairs}(a)]. The two direct limits on the baseline grid are $\FourDirect$ and $\LowDirect$, on opposite sides of their common recast $\FourCarr$. The mixed pairs alone change both the exclusion at $f=0.1$ and the sign of the recast error.
+
+On the separately filtered grids (Appendix~\ref{app:scan}), we select populations with a single direct crossing at $f\le0.1$. The recast is too stringent for $\ThreeHigher$ of $\ThreeSingle$ such O3 points and $\FourHigher$ of $\FourSingle$ O4a points. Between grid nodes we find $B_f=\ThreeNearby$ at $(0.92,1)$ for O3 and $B_f=\FourNearby$ at $(0.08,0.40)$ for O4a. This abundance cut alone cannot establish which channel dominates. H\"utsi \textit{et al.}~\cite{Hutsi:2020sol} tested the approximation to $S_1$ against their integral for lognormal widths up to two. Their halo calculation for $S_2$ assumes a relatively narrow distribution. Both its extension to $\sigma=1$ and the omission of perturbed binaries affect the interpretation of these examples~\cite{Vaskonen:2019jpv,Franciolini:2022tfm}.
+
+\subsection{When two moments suffice}\label{sec:moments}
+
+Suppose the rate is quadratic and its pair response has the special form
+\begin{align}
+ K_2(m_1,m_2)&=\sqrt{K_2(m_1,m_1)K_2(m_2,m_2)}\nonumber\\
+ &\quad\times\left(\frac{m_1+m_2}{2\sqrt{m_1m_2}}\right)^b,\qquad b>0 .
+ \label{eq:factor}
+\end{align}
+This allows arbitrary diagonal weights. Define
+\begin{equation}
+ I_{\pm b/2}=\int\frac{\psi(m)m^{\pm b/2}}{\fmax(m)}\,\dd m,\quad
+ J=I_{-b/2}I_{+b/2}.
+ \label{eq:bimoment}
+\end{equation}
+Bounding $(m_1+m_2)^b$ above and below gives
+\begin{align}
+ 0<b\le1:\quad J&\le R_{\rm exact}/R_{\rm th}\le 2^{1-b}J,\label{eq:sandwich_conc}\\
+ b\ge1:\quad 2^{1-b}J&\le R_{\rm exact}/R_{\rm th}\le J.\label{eq:sandwich_conv}
+\end{align}
+If the upper endpoint is at most one, the population is allowed. If the lower endpoint exceeds one, it is excluded. Only a bracket straddling one requires a direct integral. The relative width $2^{|1-b|}-1$ is a width in \emph{rate}. For the fixed-halo inspiral example it is $\BackWidth\%$. Equations~\eqref{eq:sandwich_conc} and \eqref{eq:sandwich_conv} do not assume a lognormal shape.
+
+Detector selection can invalidate Eq.~\eqref{eq:factor}. To test the effect of selection alone, freeze the O3 matrix $W$ at the unsuppressed early-binary mass factor times the sensitive volume-time. Here we test a quadratic form in population weights at fixed abundance. We take $b=36/37$ from the mass kernel. Equation~\eqref{eq:sandwich_conc} gives the upper estimate
+\begin{equation}
+ H_{ij}=2^{1-b}\sqrt{W_{ii}W_{jj}}\,
+ \cosh\!\left(\frac b2\ln\frac{m_i}{m_j}\right).
+ \label{eq:hmatrix}
+\end{equation}
+Figure~\ref{fig:gw_pairs}(b) shows $100(H_{ij}/W_{ij}-1)$ for the mass slice at $100\,\Msun$. The dashed curve omits detector weighting and stays above zero. With the O3 response, the blue curve reaches $\PairErr\%$ at $(10,100)\,\Msun$. A mixture with $w_i\sqrt{W_{ii}}=w_j\sqrt{W_{jj}}$ includes both diagonal terms and has a smaller rate error of $\PopErr\%$. Even within $q\ge0.25$, the pair $(\PairLo,\PairHi)\,\Msun$ gives a rate error of $\CalPopErr\%$ for such a mixture.
+
+One can still use two moments if the full matrix is available for a preliminary check. On this O3 grid $\max_{ij}W_{ij}/H_{ij}=\MaxWH$. Rounding upward gives
+\begin{equation}
+ \mathbf w^\top W\mathbf w\le\SafeWH\,\mathbf w^\top H\mathbf w
+ \quad(\mathbf w\ge0).
+ \label{eq:finitebound}
+\end{equation}
+The coefficient is specific to the fixed matrix and its sampled masses. A search with a vanishing diagonal and a positive cross term, as in the O4a model, cannot admit such a finite rescaling of $H$.
+
+\section{Discussion}\label{sec:guide}
+
+The examples in Figs.~\ref{fig:spi_limits}(a) and \ref{fig:gw_pairs}(a) test what a published monochromatic limit can tell us about a new population. In the first, the disputed mass interval depends on how the signal is shared among energy bins. In the second, both selections agree for every monochromatic mass. Finer mass sampling of the curve cannot resolve either ambiguity. Table~\ref{tab:decision} lists the additional information needed in each case.
+
+\onecolumngrid
+\smallskip
+\noindent\begin{minipage}{\textwidth}
+ \small
+ \captionof{table}{Reusing a search for another PBH population. Each row assumes that the signal model, normalization, statistical convention and threshold are specified. The second column states what follows under the assumptions in the first.}
+ \label{tab:decision}
+ \renewcommand{\arraystretch}{1.16}
+ \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\raggedright\arraybackslash}p{0.318\textwidth}>{\raggedright\arraybackslash}p{0.372\textwidth}@{}}
+ \toprule
+ Search model & What the curve determines & Inputs for a direct calculation\\
+ \midrule
+ Total count linear in $f$ &
+ Equation~\eqref{eq:carr12} gives the direct limit. &
+ The monochromatic limits, with their mass range and treatment of tails.\\[4pt]
+ Linear Gaussian model with fixed covariance &
+ Theorem~\ref{thm:observed} fixes the direction of the error. Equation~\eqref{eq:asimov_overlap} gives its size for zero residuals if the overlaps are known. &
+ Whiten the data and response columns together and apply the same background projection to both. Supply mass nodes and integration weights.\\[4pt]
+ Bounded or nonlinear spectral backgrounds &
+ A local projection measures the overlap near one fit. &
+ Signal response, data and covariance with the background functions, bounds and penalties, or the likelihood itself.\\[4pt]
+ Poisson bins with a foreground model &
+ The curve omits the distribution of events among bins. &
+ Expected signal by bin and mass, observed counts and foreground model. Event-level fits also require event likelihoods.\\[4pt]
+ Quadratic rate with the kernel in Eq.~\eqref{eq:factor} &
+ Two moments bracket the rate. &
+ The curve and exponent $b$ suffice for the bracket. A direct integral settles cases that straddle the threshold.\\[4pt]
+ General merger counts &
+ Equal-mass limits leave the contribution of mixed pairs undetermined. &
+ Pair selection and rate law. Retain redshift resolution when Eq.~\eqref{eq:vt} requires it. For nonmonotonic counts report the full set of allowed intervals.\\
+ \bottomrule
+ \end{tabular*}
+
+\end{minipage}
+\par\medskip
+\twocolumngrid
+
+For a spectrum, a compact way to preserve the information is to store the columns $U_k=\uvec(M_k)$, the residual vector $\yvec$ and the mass grid. If $w_k$ is the mass fraction of the normalized shape assigned to node $k$, the signal is simply $fU\mathbf w$. The component example uses a $22\times1201$ matrix. The same representation also works with correlated errors once the data and columns have been whitened together.
+
+The distinction between sensitivity and shape has a practical consequence for future instruments. Suppose an improvement multiplies every whitened signal column by the same constant. The Asimov monochromatic and direct limits fall in the same proportion, while the unit vectors, their sensitivity weights and $\bar\rho$ stay fixed. Even doubling the number of bins has no effect if each whitened row is replaced by two copies divided by $\sqrt2$. Better energy resolution matters for recasting when it separates previously similar spectra. Spatial information can matter for a different reason. It can distinguish a superposition of photon spectra from an astrophysical continuum even when their energy dependence is nearly identical.
+
+For mergers, a table of sensitive volume-time versus two masses is sufficient if the redshift weight is fixed across the populations of interest. In Eq.~\eqref{eq:vt}, changing $f$ changes that weight. A set of injections with the weights needed to integrate over redshift, or a tabulation of differential sensitivity, would permit that change. A mass-pair matrix integrated at one abundance generally would not. In Fig.~\ref{fig:gw_pairs}(a) the decisive binaries straddle $1\,\Msun$.
+
+A published curve must also describe the intended population. For example, in the \texttt{PBHbounds} snapshot used here~\cite{Kavanagh:2019pbhbounds}, the INTEGRAL entry follows a diffuse-emission bound~\cite{Laha:2020ivk} with a different signal test from the SPI component fit. The combined O1--O3 stochastic-background entry includes a distribution of widths~\cite{Boybeyi:2024mhp}, and the subsolar entry through O4a refers to an independent analysis using cumulative sensitivity and an effective abundance~\cite{Kacanja:2026o4a}. A curve already marginalized over widths cannot serve as a monochromatic input to Eq.~\eqref{eq:carr12}.
+
+\section{Conclusions}\label{sec:conclusions}
+
+For critical collapse, the direct SPI component fit allows all of the dark matter to be PBHs at peak masses for which the reciprocal integral still excludes that possibility. The spectral overlap predicts the size of this effect for zero residuals. Convexity fixes the direction of the error for observed spectra under the same linear Gaussian upper-limit construction.
+
+In a binary search two masses can contribute to the same event. The abundance scaling and the response to unequal masses then jointly determine the error. For power laws we obtained a sign boundary and, for a class of quadratic rates, bounds using two moments. In the subsolar example the measurable consequence of the missing pairs is a change from $\LowCount$ to $\FourCount$ predicted detections at $f=0.1$. The additional pairs carry the population across the count threshold without changing a single monochromatic limit.
+
+\section*{Data availability}
+
+The SPI spectra and response matrix are from Ref.~\cite{Siegert:2021}, the OGLE data from Refs.~\cite{Mroz:2024mse,Mroz:2024wag} and the noise curves from LIGO \href{https://dcc.ligo.org/LIGO-T2000012-v2/public}{T2000012-v2}. We used \texttt{PBHbounds} commit \texttt{96bc0911292c}. The whitened SPI response, code, results and Lean proofs are on \href{https://github.com/NianSi-AI/pbh-recasting}{GitHub} and archived at \href{https://doi.org/10.5281/zenodo.25726866}{doi:10.5281/zenodo.25726866}.
+
+\begin{acknowledgments}
+We thank the INTEGRAL/SPI, OGLE and LVK collaborations and the maintainers of \texttt{PBHbounds} for their public data. The author used Gemini (Google) and Codex (OpenAI) to assist with manuscript review, analysis code, numerical checks, figures and editing.
+\end{acknowledgments}
+
+\appendix
+\section{Proofs}\label{app:proofs}
+\subsection{Combining nonnegative responses}
+
+\begin{proposition}\label{prop:linf_l2}
+Let $\psi$ be a nonnegative finite measure and $\mathbf v$ an integrable vector of $n$ nonnegative inverse limits. The constants in Eqs.~\eqref{eq:linf_bounds}--\eqref{eq:l2_minkowski} are sharp.
+\end{proposition}
+\begin{proof}
+Each $I_i$ is at most $I_{\rm env}$. The pointwise maximum is at most the sum, hence
+\begin{equation*}
+ I_{\ell_\infty}\le I_{\rm env}\le\sum_i I_i
+ \le \min\{n I_{\ell_\infty},\sqrt n I_{\ell_2}\}.
+\end{equation*}
+Also $I_{\ell_2}\le\sqrt n I_{\ell_\infty}$. For the quadrature curve the triangle inequality gives
+\begin{equation*}
+ I_{\ell_2}=\left\|\int\psi\mathbf v\right\|
+ \le\int\psi\|\mathbf v\|
+ \le \sum_i I_i\le\sqrt n I_{\ell_2}.
+\end{equation*}
+Take $n$ equal weights and choose the $n$ coordinate vectors as responses to attain all upper constants. Identical responses $(1,\ldots,1)$ attain all lower bounds.
+\end{proof}
+
+\subsection{A narrow distribution}\label{app:curvature}
+
+\begin{proposition}\label{prop:overlap}
+Suppose $\uvec$ is three times continuously differentiable near $M_c$, with $\|\uvec(M_c)\|>0$, and $\|\uvec(M_ce^x)\|\le C\exp(c x^2)$ for some $C,c>0$. For a lognormal mass fraction and zero residuals, Eq.~\eqref{eq:curvature_law} holds as $\sigma\to0$.
+\end{proposition}
+\begin{proof}
+By Eq.~\eqref{eq:asimov_overlap} it suffices to expand $1-\bar\rho$. Write $x=\ln(M/M_c)$, $A(x)=\|\uvec(M_ce^x)\|$ and $\mathbf h(x)=\uhat(M_ce^x)$. In this coordinate $\pi$ is a centered Gaussian density reweighted by $A$. Choose $\delta>0$ so that $A(x)\ge A(0)/2>0$ on $|x|\le\delta$. There $\mathbf h$ has bounded derivatives through third order. For sufficiently small $\sigma$, the growth bound gives $A(x)e^{-x^2/(2\sigma^2)}\le C e^{-x^2/(4\sigma^2)}$. Thus the normalization tends to $A(0)$ and the region $|x|>\delta$ contributes exponentially little to any fixed moment.
+
+For independent $x,x'$ under this reweighted density, use $1-\rho=\|\mathbf h(x)-\mathbf h(x')\|^2/2$. Taylor expansion through the second derivative of $\mathbf h$ gives
+\begin{align*}
+ 1-\rho &= \tfrac12\|\mathbf h'_0\|^2(x-x')^2\\
+ &\quad+\tfrac12(\mathbf h'_0\cdot\mathbf h''_0)(x-x')^2(x+x')\\
+ &\quad+\mathcal O(x^4+x'^4).
+\end{align*}
+Indeed, the cross term between the linear difference and the two cubic remainders is bounded by
+\begin{equation*}
+ C_1(|x|+|x'|)(|x|^3+|x'|^3)\le C_2(x^4+x'^4).
+\end{equation*}
+The squared quadratic difference obeys the same bound. Outside the local square, $1-\rho\le2$ wherever the weight is nonzero, so the tail estimate applies. Expanding $A$ and using Gaussian symmetry gives
+\begin{align*}
+ \mathbb E_\pi x&=\mathcal O(\sigma^2),&
+ \mathbb E_\pi x^2&=\sigma^2+\mathcal O(\sigma^4),\\
+ \mathbb E_\pi x^3&=\mathcal O(\sigma^4),&
+ \mathbb E_\pi x^4&=\mathcal O(\sigma^4).
+\end{align*}
+Thus the cubic term integrates to order $\sigma^4$, and the first term averages to $\kappa^2(M_c)\operatorname{Var}_\pi x$. Expanding $(1-\kappa^2\sigma^2+\mathcal O(\sigma^4))^{-1/2}$ gives Eq.~\eqref{eq:curvature_law}.
+\end{proof}
+
+\subsection{Pair kernels and mass moments}
+
+\begin{proposition}\label{prop:bilinear}
+For continuous symmetric $K_2\ge0$ and $R_{\rm th}>0$, Eq.~\eqref{eq:iff_criterion} is equivalent to $R_{\rm exact}\le R_{\rm th}\ICarr^2$ for every nonnegative finite mass measure with finite integrals. The equivalence also holds when testing only densities.
+\end{proposition}
+\begin{proof}
+Substitute the geometric bound in Eq.~\eqref{eq:quadratic} and factor the integral to prove sufficiency. For necessity take unit atoms at $m_1,m_2$. Both diagonal terms cancel and division by two gives Eq.~\eqref{eq:iff_criterion}. For densities replace each atom by a normalized nonnegative bump with shrinking compact support. Continuity of the kernel and of the square root of its diagonal gives the same limit.
+\end{proof}
+
+To derive Eq.~\eqref{eq:general_p_law}, let $X_i=\ln m_i$ be independent normals of mean $\ln M_c$ and variance $\sigma^2$. Then $X_\pm=(X_1\pm X_2)/2$ are independent with variance $\sigma^2/2$ and means $\ln M_c$ and zero. For $D=2a+b$ the mean kernel is
+\begin{align*}
+ K_0\,2^b\,\mathbb E(e^{D X_+})\mathbb E(\cosh^b X_-)
+ &=K_0\,2^b M_c^D e^{D^2\sigma^2/4}\\
+ &\quad\times\mathbb E(\cosh^b X_-).
+\end{align*}
+On the diagonal $\fmax^{-1}=(K_0\,2^b/R_{\rm th})^{1/p}m^{D/p}$. The recast rate divided by $f^p$ is therefore $K_0\,2^b M_c^D\exp[D^2\sigma^2/(2p)]$. Dividing cancels the central mass and yields Eq.~\eqref{eq:general_p_law}.
+
+To determine how the boundary varies with width, write $s=\sigma^2/2$ and let $h(s)=\ln\mathbb E[\cosh^b(\sqrt{s}Z)]$. Differentiation and Gaussian integration by parts give
+\begin{equation*}
+ h'(s)=\tfrac b2\left[b+(1-b)\mathbb E_{Q_s}
+       \operatorname{sech}^2(\sqrt s Z)\right],
+\end{equation*}
+where $Q_s$ weights the normal density by $\cosh^b(\sqrt{s}Z)$. For $s_2>s_1$ the ratio of the two weights increases strictly with $|Z|$, since $|Z|\tanh(\sqrt s |Z|)$ increases with $|Z|$. The tilted distribution shifts toward larger $|Z|$, while $\operatorname{sech}^2(\sqrt{s}Z)$ decreases in both arguments. Hence $h'$ decreases strictly for $0<b<1$. Since $h(0)=0$, the average derivative $h(s)/s$ also decreases strictly. It is proportional to $d_{\rm crit}^2$. At zero $h'(0)=b/2$. The bounds $e^{|u|}/2\le\cosh u\le e^{|u|}$ and the Gaussian moment generating function give $h(s)/s\to b^2/2$ at infinity.
+
+\begin{proposition}\label{prop:sandwich}
+For nonnegative weights with finite moments, Eq.~\eqref{eq:factor} implies the bounds in Eqs.~\eqref{eq:sandwich_conc} and \eqref{eq:sandwich_conv}.
+\end{proposition}
+\begin{proof}
+Use $\psi(m)\,\dd m/\fmax(m)$ as the integration measure on each mass. Symmetrizing the product $J$ gives the integrand $(m_1^b+m_2^b)/[2(m_1m_2)^{b/2}]$. The rate divided by threshold has integrand $(m_1+m_2)^b/[2^b(m_1m_2)^{b/2}]$. For $0<b\le1$ use
+\begin{equation*}
+ 2^{b-1}(m_1^b+m_2^b)\le(m_1+m_2)^b\le m_1^b+m_2^b .
+\end{equation*}
+For $b\ge1$ both inequalities reverse. Integrating the pointwise bounds gives the result.
+\end{proof}
+
+For a pure power law $J=(K_0 2^b/R_{\rm th})J_aJ_{a+b}$ with $J_r=\int\psi(m)m^r\,\dd m$. Only $b$ sets the relative width.
+
+The archived Lean~4 build (Mathlib v4.36.0) checked $\LeanCount$ finite-sum theorems in \nolinkurl{lean/Audit.lean}. The \nolinkurl{multibin_} results cover Proposition~\ref{prop:linf_l2} and sharpness. For Proposition~\ref{prop:bilinear} see \nolinkurl{bilinear_conservative_iff} at unit threshold and the \nolinkurl{pbh_merger_} counterexamples. The \nolinkurl{two_moment_sandwich_} results cover both cases of Proposition~\ref{prop:sandwich} for pure powers. Theorem~\ref{thm:observed} and the continuous proofs are separate.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{spi_check.pdf}
+ \caption{Monochromatic checks of the SPI calculation. (a) The blue curve uses the default continuum fit with the physical positronium bound. Points trace the total-spectrum limit digitized from Fig.~3 of Berteaud \textit{et al.}~\cite{Berteaud:2022tws}. The dashed curve uses the separately fitted spatial component. (b) The vertical difference between the two total-spectrum limits varies with mass despite the proximity of their $f=1$ crossings.}
+ \label{fig:calibration}
+\end{figure*}
+
+\section{Photon and lensing calculations}
+\subsection{SPI inputs and calibration}\label{app:calib_spi}
+
+We use the released SPI redistribution matrix and both spectra in version 3 of Ref.~\cite{Siegert:2021}. Omitting the two bins below about $51\,\mathrm{keV}$ reduces the influence of low-energy source confusion~\cite{Berteaud:2022tws}. For a photon spectrum $\dd^2N_\gamma/(\dd E\,\dd t)$ the predicted signal per unit $f$ in bin $i$ is
+\begin{equation}
+ K_i(M)=\frac{D_{\rm sub}}{4\pi M}
+ \int R_i(E)\frac{\dd^2N_\gamma(M)}{\dd E\,\dd t}\,\dd E .
+ \label{eq:spiinput}
+\end{equation}
+$R_i$ maps incident photon flux to the reported bin-integrated count flux. We divide by the corresponding published bin errors to construct the whitened columns. We use no cross-bin covariance.
+
+For the NFW density we use the parameters adopted by Berteaud \textit{et al.}~\cite{Berteaud:2022tws,Karukes:2020}, $r_s=9.98\,\mathrm{kpc}$ and $\rho_s=2.2\times10^{-24}\,\mathrm{g\,cm^{-3}}$, with solar radius $8.122\,\mathrm{kpc}$~\cite{Gravity:2018}. Integrating the column density over $|l|,|b|\le47.5^\circ$ gives $\DTotal\,\mathrm{g\,cm^{-2}\,sr}$. We subtract the minimum column in the region before angular integration as an approximation to the coded mask's insensitivity to a uniform component. This gives $D_{\rm sub}=\DSub\,\mathrm{g\,cm^{-2}\,sr}$.
+
+For the nonrotating greybody factors in our response the integrated photon power agrees with Page~\cite{Page:1976df} to $\PageCheck\%$. Including final-state radiation from charged leptons shifts the component limits by at most $\FsrCheck\%$ at the tabulated masses. The comparison omits positron transport and annihilation.
+
+For the total spectrum the continuum terms are an exponential $\exp(-E/E_C)$ and a power law $(E/\mathrm{MeV})^{\alpha_1}$. We fold both through the response and add the $511\,\mathrm{keV}$ line, the ortho-positronium continuum, a combined $^{26}\mathrm{Al}$ and $^{60}\mathrm{Fe}$ template, and separate $^{7}\mathrm{Be}$ and $^{22}\mathrm{Na}$ lines, following the components in Appendix~C of Ref.~\cite{Berteaud:2022tws}. At fixed $E_C,\alpha_1,f$ the seven amplitudes are nonnegative. We penalize the last two as zero-centered Gaussians of widths $2.0\times10^{-4}$ and $1.3\times10^{-4}\,\mathrm{ph\,cm^{-2}\,s^{-1}}$.
+
+The default fit allows $2\le E_C/\mathrm{keV}\le30$ and $-2.5\le\alpha_1\le-0.5$ and enforces a physical positronium fraction $0\le f_{\rm Ps}\le1$. In the adopted line and continuum normalization, this amounts to $F_{\rm Ps}\le4.5F_{511}$. The independent-amplitude fit releases that inequality. It can imply $f_{\rm Ps}>1$ and serves only as a test of spectral degeneracy. The restricted fit retains the physical bound, fixes $E_C=5.8\,\mathrm{keV}$ and imposes a Gaussian penalty $\alpha_1=-1.245\pm0.15$. We chose these restrictions for a sensitivity test. Table~II of Ref.~\cite{Berteaud:2022tws} reports fitted continuum parameters that guided our choice of scales.
+
+For both fits with a variable cutoff we minimize from three starting points. We compare the lowest objective with a differential evolution search at $\ProfileTests$ trial points spanning both populations of Table~\ref{tab:profiles}. The absolute difference in $\chi^2$ is below $10^{-6}$ at each point. At $u=17.95$ the independent-amplitude solution at the formal upper limit reaches the index boundary $\alpha_1=-0.5$. The physical test in Eq.~\eqref{eq:physical} requires no extrapolation to that abundance.
+
+For each model we interpolate the logarithm of the inverse monochromatic limit on a $0.025$ dex grid in $\log_{10}(M/\mathrm{g})$ from 15 to 19, assigning zero inverse sensitivity outside. Doubling the spacing changes $\fCarr$ by at most $\ProfileStep\%$ in Table~\ref{tab:profiles}. Restricting the range to $[15.5,18.5]$ changes it by at most $\ProfileTail\%$.
+
+Figure~\ref{fig:calibration} compares the default fit with the published total-spectrum curve. Berteaud \textit{et al.}~\cite{Berteaud:2022tws} report the 95th percentile of samples in mass bins with a log-uniform abundance prior. Here we profile at fixed mass, so the comparison tests the scale of the constraint across masses. The respective $f=1$ crossings are $\TotalHere$ and $\TotalPublished$ in units of $10^{17}\,\mathrm{g}$. The largest absolute residual at the digitized masses is $\TotalResidual$ dex. For the NFW component we find a crossing at $\ComponentCross\times10^{17}\,\mathrm{g}$. The statement in Ref.~\cite{Berteaud:2022tws} that $2\times10^{17}\,\mathrm{g}$ is still excluded provides a check at that mass.
+
+\subsection{Mass distributions and tails}\label{app:shapes}
+
+For SPI we normalize the mass fraction on 1201 equally spaced nodes of $\log_{10}(M/\mathrm{g})\in[14.5,20.5]$, with Simpson weights in $\ln M$ for smooth shapes. For the PL example we integrate $M\hat\psi\propto M^{1/2}$ over each cell, truncating at $10^{\pm1.5}$ times the geometric central mass. The LN scale is the median of the untruncated lognormal.
+
+To test mass loss, we take Eq.~\eqref{eq:cc} as the initial spectrum and use $M_i=(M^3+M_*^3)^{1/3}$ for a constant evaporation coefficient. Conservation of number gives $\hat\psi(M)\propto(M/M_i)^3\hat\psi_i(M_i)$ per unit mass~\cite{Gorton:2024cdm}. We normalize to the surviving mass today and solve again for the initial peak at $\fex=1$. The choices $M_*=(\EvapScales)\times10^{14}\,\mathrm{g}$ represent the evaporation scale in Ref.~\cite{Carr:2010evap} and a test with enhanced mass loss.
+
+For GCC, with $u=\ln(M/M_p)$, the shape is
+\begin{equation*}
+ M\hat\psi(M)\propto \exp[(1+\alpha)u-(\alpha/\beta)e^{\beta u}].
+\end{equation*}
+For $\Delta=0,1$ use $(\alpha,\beta)=(3.06,2.12)$ and $(5.76,0.51)$, respectively~\cite{Gow:2020cou}. For SLN use $2\exp(-v^2/2)\Phi(\lambda v)$ with $v=\ln(M/M_c)/s$ and standard normal cumulative distribution $\Phi$. The scale $M_c$ is the location parameter. For $\Delta=2,5$ take $(s,\lambda)=(0.97,-0.66)$ and $(2.77,1.39)$~\cite{Gow:2020cou}.
+
+For SLN 5 the grid contains $\TailDir\%$ and $\TailCarr\%$ of the normalized distribution at the direct and recast boundaries. With analytic normalization and zero response outside the grid, $B_f$ at the direct crossing changes from $\TailBase$ to $\TailBeyond$ and the mass ratio from $\ShiftBase$ to $\ShiftBeyond$.
+
+\subsection{Microlensing likelihood}\label{app:ogle}
+
+We average efficiencies in 25 bins of $\log_{10}(t_E/\mathrm{day})$ over 43 fields weighted by the number of monitored stars common to OGLE-III and OGLE-IV~\cite{Mroz:2024wag}. For the PBH signal take a cored isothermal halo with core radius $5\,\mathrm{kpc}$, solar radius $8.2\,\mathrm{kpc}$, LMC distance $D_s=50\,\mathrm{kpc}$ and speed scale $v_c=220\,\mathrm{km\,s^{-1}}$. For lens distance $rD_s$ let $R_E^2=4GMD_s r(1-r)/c^2$ and $v=R_E/(v_ct_E)$. Before selection, the timescale kernel is
+\begin{equation*}
+ \frac{\dd\Gamma}{\dd\ln t_E}\propto
+ \frac{1}{M}\int\dd r\,\rho_{\rm halo}(r)R_E\,v^3 e^{-v^2}.
+\end{equation*}
+We match the exposure to the strict no-event limit at $1\,\Msun$ in the published file \nolinkurl{limits.txt}~\cite{Mroz:2024mse}. The normalized lognormal weights use 501 points from $10^{-6}$ to $10^4\,\Msun$. We vary $\log_{10}(M_c/\Msun)$ from $-4.5$ to $2.5$ in steps of $0.1$.
+
+For the empirical foreground we use the sample mean and standard deviation of the 13 measured log times. We integrate that Gaussian over the bins and normalize it to 13 events. This distribution describes detected events and already includes the effects of selection. The same 13 events enter the foreground estimate and the likelihood. We hold this estimate fixed and omit individual event posteriors. Compared with the published \nolinkurl{f_lim3} curve over $-3\le\log_{10}(M/\Msun)\le2$, the median and largest absolute fractional discrepancies in this monochromatic check are $\OgleMedian\%$ and $\OgleWorst\%$.
+
+The two alternative stellar foregrounds predict 12.7 and 20.4 events, respectively, in Ref.~\cite{Mroz:2024mse}. We match the central 80\% of each lognormal to the reported intervals of $(26,417)$ and $(25,316)$ days. These distributions already include selection.
+
+To evaluate Eq.~\eqref{eq:ogle} let $a=\sum_j k_j>0$ and expand $\prod_j(b_j+fk_j)^{n_j}=\sum_\ell c_\ell(af)^\ell$. Writing $P$ for the regularized lower incomplete gamma function, the cumulative probability up to $f$ is
+\begin{equation*}
+ \frac{\sum_\ell c_\ell\,\ell!\,P(\ell+1,af)}
+      {\sum_\ell c_\ell\,\ell!},
+\end{equation*}
+where each power of $af$ contributes one gamma density. We solve for the 95th percentile after mixing the responses and again at each mass.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{gw_crossings.pdf}
+ \caption{An upper limit can miss a second allowed interval. Both panels use the O3 model with $\sigma=1$ and suppression evaluated at the present epoch. (a) Smoothing the transition in $S_2$ moves the local maximum below 60 for $x=1.100$. The blue ring and orange dot mark nearly coincident roots on the right. (b) At $x=1.108$ the smooth count crosses 60 three times. Shading marks the excluded intervals in the displayed range. The vertical scale resolves changes of less than one expected event.}
+ \label{fig:roots}
+\end{figure*}
+
+\section{Merger calculations}\label{app:calib_gw}
+
+\subsection{Formation, disruption and detector response}
+
+Define $\eta_m=\langle m^2\rangle_N/\langle m\rangle_N^2$ and $r=f/\sigma_M$. The number distribution is proportional to $\hat\psi(m)/m$, so $\eta_m=\exp(\sigma^2)$ for the lognormal. With $\bar N_y$ from Eq.~\eqref{eq:neighbors} we use the fit in Eqs.~(2.2), (A.4) and (A.5) of Ref.~\cite{Hutsi:2020sol},
+\begin{align*}
+ S_1&=\frac{\sqrt\pi(5/6)^{21/74}}{\Gamma(29/37)}
+ \left[\frac{\eta_m}{\bar N_y+C}+r^{-2}\right]^{-21/74}
+ e^{-\bar N_y},\\
+ C&=\frac{r^2\eta_m}{\left[\Gamma(29/37)U(21/74,1/2,5r^2/6)/\sqrt\pi\right]^{-74/21}-1}.
+\end{align*}
+Here $U$ is the confluent hypergeometric function of the second kind. For a monochromatic population $\eta_m=1$ and $m_t/\langle m\rangle_N=2$. At fixed masses, as $r\to0$, $\bar N_y\propto r$ and the $r^{-2}$ term dominates the bracket. The neighbor factor $e^{-\bar N_y}$ and $S_2$ approach unity. Smooth matter still gives $S_1\propto r^{21/37}$. With the $f^{53/37}$ in Eq.~\eqref{eq:counts}, this restores the quadratic abundance law.
+
+We evaluate the nonspinning IMRPhenomA amplitude~\cite{Ajith:2007kx} at detector masses $(1+z)m_i$ in a Planck 2018 cosmology~\cite{Planck:2018}. For O3 we sum the inverse noise power spectra of Hanford, Livingston and Virgo from T2000012-v2. For O4a we use two copies of the low-sensitivity O4 LIGO curve. The lower frequency limits are 20 and 45 Hz, the signal-to-noise thresholds 8 and 11, and the assumed exposures $0.90$ and $0.76\times0.55$ yr, respectively. We approximate the network by an effective detector with a common antenna pattern, averaging over 200\,000 isotropic angles. These sensitivity and duty-cycle choices specify the examples. The LVK release includes injection data and binned information on the sensitive volume-time~\cite{LVK:2026o4a,LVK:data}. Our model does not fit those injections.
+
+For $q<0.25$ the waveform extrapolates beyond its approximate calibration range~\cite{Ajith:2007kx}. At the original exposures, both signs survive the $q$ cut (Table~\ref{tab:gw}). To test the frame of the O4a cut, we also require detector masses within $[0.2,10]\,\Msun$ and at least one detector mass no larger than $1\,\Msun$, keeping the source-grid lower limit. This additional cut gives $B_f=\FrameCoarse$ and $\FrameFine$ at the first two mass resolutions. This isolates the upper cuts at fixed input masses.
+
+\subsection{Mass integration and convergence}\label{app:grids}
+
+The O3 grid is uniform in log mass. For O4a set $u=\ln m_{\rm low}$ and $v=\ln m_{\rm high}$. Including the logarithmic Jacobians in an integrand $F$, the integral is
+\begin{equation}
+ 2\int_{\ln 0.2}^0\dd u\int_u^{u+\ln 10}\dd v\,F(u,v).
+ \label{eq:ordered}
+\end{equation}
+We use 70, 30 and 70 log intervals on $[0.2,1]$, $[1,2]$ and $[2,10]$, respectively. Each inner integral spans exactly 100 steps. We use nested trapezoid rules. For a constant integrand the result is $2\ln 5\ln 10$. A monochromatic pair on the boundary belongs to the domain with full response. Its contribution to the integral of the inverse limits uses a separate one-dimensional quadrature on $[0.2,1]$.
+
+\begin{table}[!ht]
+ \caption{Convergence of the final limits in the third row of Table~\ref{tab:gw}. $n_m$ is the number of nodes on each mass axis. A star marks an independent refinement in redshift and frequency at the original mass resolution.}
+ \label{tab:conv}
+ \renewcommand{\arraystretch}{1.16}
+ \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+ \toprule
+ Model & $n_m$ & $\fCarr$ & $\fex$ & $B_f$\\
+ \midrule
+ \input{convrows.tex}\\
+ \bottomrule
+ \end{tabular*}
+
+\end{table}
+
+For Table~\ref{tab:conv} we rebuild the waveform integrals from the noise curves at each resolution. The baseline uses 128 redshifts over $[10^{-4},4.5]$ and 1200 frequencies over $[15,4500]\,\mathrm{Hz}$ before the low-frequency cut, both logarithmically spaced. We repeat with 255 redshifts and 2400 frequencies. Refining the mass grid changes $B_f$ by less than $\GridDiff\%$ in these two examples. For the subsolar square in Fig.~\ref{fig:gw_pairs}(a), refining redshift and frequency changes the count at $f=0.1$ from $\LowCount$ to $\LowFine$. These checks measure integration error for the assumed response. Waveform and population errors are separate.
+
+\subsection{Parameter grid and threshold crossings}\label{app:scan}
+
+The O3 scan uses 29 centers $x\in[-0.6,2.2]$ and nine widths $\sigma\in[0.2,1]$. The O4a scan uses 25 centers $x\in[-0.6,0.8]$ and ten widths $\sigma\in[0.15,1]$. All are equally spaced with endpoints included. For O3 we retain shapes with at least half of their probability on the mass grid, at least 80\% of that probability at masses with a finite monochromatic crossing, and $\fCarr\le0.95$. For O4a we require at least 95\% grid coverage and $\fCarr\le1$. The two grids retain $\ThreeKeep$ and $\FourKeep$ points. For Eq.~\eqref{eq:vt}, $\ThreeEmpty$ O3 points and $\FourEmpty$ O4a points have no physical crossing. We found no multiple crossings on these two finite grids with that prescription.
+
+We bracket sign changes of $N(f)-N_{\rm th}$, sample densely near the $S_2$ transition and refine sampled extrema. We test the intervals between roots and record a missing crossing separately from a root at unity. The scan cannot exclude tangencies at untested parameters.
+
+Using $S_2(f)$ in place of $S_2(f\tau^{0.44})$ gives three roots at $(x,\sigma)=(1.100,1)$ (Fig.~\ref{fig:roots}). Replacing the minimum in Eq.~\eqref{eq:suppression} by $[1+s(f)^{-4}]^{-1/4}$ leaves one root there. At $x=1.108$ the baseline grid gives three smooth crossings,
+\begin{equation*}
+ (f_1,f_2,f_3)=10^{-3}(\SmoothRoots).
+\end{equation*}
+Doubling the mass resolution leaves these values unchanged to the digits shown. Refining redshift and frequency instead gives $10^{-3}(\FineRoots)$. The allowed set is $[0,f_1]\cup[f_2,f_3]$. Reporting $f_1$ as an upper limit would discard the second interval. Redshift evolution in Eq.~\eqref{eq:vt} leaves one crossing at each of these two centers. Smoothing alone does not guarantee monotonicity.
+
+\bibliography{refs}
+\end{document}

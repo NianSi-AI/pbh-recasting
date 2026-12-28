@@ -1,0 +1,15 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+build/
+*.aux
+*.blg
+*.out
+*.synctex.gz
+paper/*.log
+paper/*Notes.bib
+data/multibin_responses/ogle_20yr/
+data/lvk_o3_o4a/*.txt

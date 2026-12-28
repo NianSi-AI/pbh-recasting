@@ -1,0 +1,94 @@
+{
+  "ajith2008_imr_amplitude": {
+    "citation": "P. Ajith et al. (2008), Phys. Rev. D 77, 104017 (arXiv:0710.2335), Table I & Eq. (4.18)-(4.19); used in Hutsi et al. (2021) Appendix B",
+    "formula": "f_k = (a_k * eta^2 + b_k * eta + c_k) / (pi * G * M_det / c^3)",
+    "table1_coeffs": {
+      "f_merg": {
+        "a": 0.2974,
+        "b": 0.04481,
+        "c": 0.09556
+      },
+      "f_ring": {
+        "a": 0.59411,
+        "b": 0.089794,
+        "c": 0.19111
+      },
+      "sigma": {
+        "a": 0.50801,
+        "b": 0.077515,
+        "c": 0.022369
+      },
+      "f_cut": {
+        "a": 0.84845,
+        "b": 0.12848,
+        "c": 0.27299
+      }
+    }
+  },
+  "hutsi2021_early_merger_rate_and_suppression": {
+    "citation": "G. Hutsi, M. Raidal, V. Vaskonen, H. Veermae (2021), JCAP 03, 068 (arXiv:2012.02786), Sec. 2 Eq. (2.1)-(2.5) & Appendix A",
+    "prefactor_Gpc3_yr": 1600000.0,
+    "exponents": {
+      "f_PBH": "53/37",
+      "t_over_t0": "-34/37",
+      "M_tot": "-32/37",
+      "eta": "-34/37"
+    },
+    "carr_mass_fraction_exponents": {
+      "a": "-34/37",
+      "b": "36/37",
+      "identity": "eta^(-34/37) * M_tot^(-32/37) = (m1*m2)^(-34/37) * (m1+m2)^(36/37); psi_H(m)/<m> = psi_hat_Carr(m)"
+    },
+    "S1_params": {
+      "sigma_M": 0.004,
+      "prefactor_exact": "sqrt(pi)*(5/6)^(21/74)/Gamma(29/37) = 1.4227...",
+      "Nbar_y": "(M_tot / <m>) * f_PBH / (f_PBH + sigma_M)",
+      "mean_m_from_carr_psi": "<m> = (int m^(-1) * psi_hat_Carr(m) dm)^(-1)",
+      "m2_over_m_sq_from_carr_psi": "<m^2>/<m>^2 = (int m * psi_hat_Carr(m) dm) * (int m^(-1) * psi_hat_Carr(m) dm)",
+      "C_exact_formula": "Appendix A Eq. (A.5) via confluent hypergeometric U(21/74, 1/2, 5*f_PBH^2 / (6*sigma_M^2))"
+    },
+    "S2_z0_formula": "min(1, 9.6e-3 * f_PBH^(-0.65) * exp(+0.03 * ln(f_PBH)^2))",
+    "S2_z_scaling": "replace f_PBH -> (t(z)/t_0)^0.44 * f_PBH for z <= 100"
+  },
+  "observational_runs_calibration": {
+    "O3_stellar_GWTC3": {
+      "citation": "Andres-Carcasona et al. (2024), Phys. Rev. D 110, 023040 (arXiv:2405.05732); Hutsi et al. (2021) (arXiv:2012.02786)",
+      "T_obs_O3_yr": 0.9,
+      "T_obs_O1O2_yr": 0.452,
+      "network_SNR_threshold": 8.0,
+      "benchmark_f_PBH_upper_1_to_200_Msun": 0.001,
+      "O3_subsolar_PBHbounds_file": "data/pbhbounds_snapshot/LIGO-subsolar-O1-O2-O3.txt"
+    },
+    "O4a_subsolar_LVK_official": {
+      "citation": "LVK Collaboration (2026), arXiv:2605.05444 (O4a subsolar search, 24 May 2023 - 16 Jan 2024)",
+      "T_obs_O4a_yr": 0.76,
+      "mass_range_Msun": {
+        "m1": [
+          0.2,
+          10.0
+        ],
+        "m2": [
+          0.2,
+          1.0
+        ],
+        "q": [
+          0.1,
+          1.0
+        ]
+      },
+      "R90_min_Gpc3_yr": 110.0,
+      "R90_max_Gpc3_yr": 10000.0,
+      "EB_high_suppression_fsup": "2.3e-3 * f_PBH^(-0.65)",
+      "EB_f_PBH_upper_1p0_Msun": 0.07,
+      "EB_f_PBH_upper_0p35_Msun": 0.4,
+      "LB_Rclust_Gpc3_yr": 420.0,
+      "LB_f_PBH_lt_1_above_Msun": 0.9,
+      "Poisson_null_N90": 2.302585
+    },
+    "O4a_subsolar_independent": {
+      "citation": "arXiv:2602.12115 (O4a SSM search; PBHbounds LIGO-subsolar-O1-O2-O3-O4a.txt)",
+      "R90_at_Mc_0p2_Msun_Gpc3_yr": 25000.0,
+      "PBHbounds_file": "data/pbhbounds_snapshot/LIGO-subsolar-O1-O2-O3-O4a.txt"
+    }
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "upstream_repo": "https://github.com/bradkav/PBHbounds",
+  "pinned_commit_sha": "96bc0911292ca637a6c6a61029afe98a311595ad",
+  "pinned_commit_date": "2026-08-07T12:56:29Z",
+  "snapshot_created_utc": "2026-12-06T16:13:13Z",
+  "auxiliary_files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/LICENSE",
+      "bytes": 1076,
+      "sha256": "b84122bafe1db4faf284a084f70348f015085b6f5a34c1668dbc0646eeec1e76"
+    },
+    "UPSTREAM_BOUNDS_README.md": {
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/README.md",
+      "bytes": 11108,
+      "sha256": "23eb76ec7d48303ef051735330ab31ecc11b889f92fba808be696a6836da2df7"
+    }
+  },
+  "curves": {
+    "Voyager.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Voyager.txt",
+      "bytes": 581,
+      "sha256": "08c1449e1fbd15eef95fe6b2cbdd2facb699caba838bca7158ca0d8d225edbb9",
+      "n_points": 11,
+      "M_min_Msun": 2.0336249557490745e-19,
+      "M_max_Msun": 2.1135883730027932e-17,
+      "f_min": 2.294676367231922e-08,
+      "f_max": 1.2027083347685106,
+      "header_comments": [
+        "#Left panel Fig. 2 of https://arxiv.org/abs/1807.03075 (Propagation model A, w/o BG subtraction)"
+      ]
+    },
+    "EGRB.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/EGRB.txt",
+      "bytes": 550,
+      "sha256": "628ac3cecdeaf5c09d663432b72a8e5ebc90e6f76ad552301c85318675b1cc3b",
+      "n_points": 10,
+      "M_min_Msun": 1.0136457414052951e-18,
+      "M_max_Msun": 4.788319558235583e-17,
+      "f_min": 0.0009870772262835802,
+      "f_max": 0.9931115202775195,
+      "header_comments": [
+        "#Extragalactic Gamma Ray Background",
+        "#From https://arxiv.org/abs/0912.5297, extracted from https://arxiv.org/abs/1801.00808"
+      ]
+    },
+    "INTEGRAL.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/INTEGRAL.txt",
+      "bytes": 1759,
+      "sha256": "abbf3ff2267138c2aff7d7c66e3b9c431f3b10d0abbe0f51b1ad579a20c34db1",
+      "n_points": 40,
+      "M_min_Msun": 9.93299671790793e-18,
+      "M_max_Msun": 6.080532384493213e-17,
+      "f_min": 0.050306829291680066,
+      "f_max": 1.0591518449858182,
+      "header_comments": [
+        "#Fig. 5 of https://arxiv.org/abs/2004.00627"
+      ]
+    },
+    "HSC.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/HSC.txt",
+      "bytes": 2238,
+      "sha256": "ca4e14989e7dd3ac0a5769197565d42653a131e184ce690c2eaa06f6818d97bb",
+      "n_points": 51,
+      "M_min_Msun": 2.5118864315095823e-12,
+      "M_max_Msun": 0.0001,
+      "f_min": 0.005376754977634592,
+      "f_max": 3.860198925596106,
+      "header_comments": [
+        "#Updated HSC constraint from R90=0 curve in the lower panel of Fig. 4 of https://arxiv.org/abs/2007.12697"
+      ]
+    },
+    "K.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/K.txt",
+      "bytes": 997,
+      "sha256": "ddc12c7779f180c8fc055413b5ada7b05816222592e2c7c99aff1bde1cdb75f6",
+      "n_points": 23,
+      "M_min_Msun": 1.963369146975302e-09,
+      "M_max_Msun": 1.111172683973808e-07,
+      "f_min": 0.26619371169595335,
+      "f_max": 1.0028616217397845,
+      "header_comments": [
+        "#Kepler",
+        "#Solid line from Fig. 6 of https://arxiv.org/abs/1307.5798"
+      ]
+    },
+    "EROS.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/EROS.txt",
+      "bytes": 2126,
+      "sha256": "be337b5e8405ee29b052da939c23a30436ec0916b4791e1c4bcf62df8c101484",
+      "n_points": 49,
+      "M_min_Msun": 5.0779683942863936e-08,
+      "M_max_Msun": 15.19911082952902,
+      "f_min": 0.03237783892048736,
+      "f_max": 0.5437010077641949,
+      "header_comments": [
+        "#Solid line in the lower panel of Fig. 15 in https://arxiv.org/abs/astro-ph/0607207"
+      ]
+    },
+    "OGLE.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/OGLE.txt",
+      "bytes": 5437,
+      "sha256": "8cb428e6cb2b29b66e208c999ec8bd7aee3ef5ea52ae4855b4e60a5e7418996d",
+      "n_points": 101,
+      "M_min_Msun": 1e-06,
+      "M_max_Msun": 10000.0,
+      "f_min": 0.0027739,
+      "f_max": 1.2254,
+      "header_comments": [
+        "#  Gravitational microlensing limits on primordial black holes as constituents",
+        "#              of dark matter based on 20 years of OGLE observations",
+        "#                           of the Large Magellanic Cloud",
+        "#",
+        "#      P. Mroz, A. Udalski, M. K. Szymanski, I. Soszynski, L. Wyrzykowski,",
+        "# P. Pietrukowicz, S. Kozlowski, R. Poleski, J. Skowron, D. Skowron, K. Ulaczyk,"
+      ]
+    },
+    "M.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/M.txt",
+      "bytes": 642,
+      "sha256": "3e0ec59c283fe27375e9ac9b4a26e9f949ed96bee0426bd451f8b2f224056522",
+      "n_points": 15,
+      "M_min_Msun": 0.2528585818271479,
+      "M_max_Msun": 31.314743264091902,
+      "f_min": 0.2654817569379762,
+      "f_max": 1.0008304898978184,
+      "header_comments": [
+        "#MACHO",
+        "#Solid line in Fig. 3 of https://arxiv.org/abs/astro-ph/0011506"
+      ]
+    },
+    "LIGO.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO.txt",
+      "bytes": 942,
+      "sha256": "ed12230c10703bec3007de6081dc67e3441ce9b74e51da057683c7583abf5136",
+      "n_points": 18,
+      "M_min_Msun": 0.19780160103282196,
+      "M_max_Msun": 300.0,
+      "f_min": 0.0007743629278679708,
+      "f_max": 0.15806044292293459,
+      "header_comments": [
+        "#Below 1 M_sun, use LIGO's subsolar mass search: Fig. 2 in https://arxiv.org/abs/1904.08976",
+        "#Above 1 M_sun, use the bound from Fig. 11 of https://arxiv.org/abs/1805.09034"
+      ]
+    },
+    "UFdwarfs.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/UFdwarfs.txt",
+      "bytes": 455,
+      "sha256": "ad15eb2731e3e0b2980007078418fa9d5a9c7bd070870db48366f97109e6dac1",
+      "n_points": 10,
+      "M_min_Msun": 11.810478454027352,
+      "M_max_Msun": 11555.858251109865,
+      "f_min": 0.0031724921797477946,
+      "f_max": 1.0261349545529308,
+      "header_comments": [
+        "#Right-most curve in Fig. 3 of https://arxiv.org/abs/1605.03665"
+      ]
+    },
+    "CMB.txt": {
+      "tier": "tier1_baseline",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/CMB.txt",
+      "bytes": 406,
+      "sha256": "69e41a41e0b8347694517b2b5c616d91385fd952fde8efc8ce24fb7e435d96b3",
+      "n_points": 8,
+      "M_min_Msun": 13.857184998104279,
+      "M_max_Msun": 21048.514103699094,
+      "f_min": 5.850162853996995e-09,
+      "f_max": 1.2167698559270317,
+      "header_comments": [
+        "# Limit from Fig. 6 of https://arxiv.org/pdf/2002.10771.pdf (Spherical accretion, w/ DM halo)"
+      ]
+    },
+    "511keV.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/511keV.txt",
+      "bytes": 736,
+      "sha256": "9450e19dd5c1752f204d971d911eb600bcea2697c678125f0a40e9b5f4f32a3f",
+      "n_points": 16,
+      "M_min_Msun": 5.015152369958812e-18,
+      "M_max_Msun": 4.527303434495091e-17,
+      "f_min": 0.005747694424835358,
+      "f_max": 1.0624051457503012,
+      "header_comments": [
+        "#Fig. 1 of https://arxiv.org/abs/1906.09994 (Iso 1.5 kpc)"
+      ]
+    },
+    "511keV-DeLaTorreLuque2024.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/511keV-DeLaTorreLuque2024.txt",
+      "bytes": 661,
+      "sha256": "e55e5c44f803b6aab0b1353f66502c01f2b6e642c5db0859df51fb22f010611c",
+      "n_points": 13,
+      "M_min_Msun": 1.594136987728893e-19,
+      "M_max_Msun": 1.0245353726933777e-16,
+      "f_min": 2.62552679087491e-09,
+      "f_max": 1.0081695958715693,
+      "header_comments": [
+        "#Limits from https://arxiv.org/abs/2406.11949",
+        "#Updated to match Erratum (limits from Fig. S4)"
+      ]
+    },
+    "Voyager-DeLaTorreLuque2024.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Voyager-DeLaTorreLuque2024.txt",
+      "bytes": 665,
+      "sha256": "962c2aaff23d401d169d3f80d5f96d55ba1d83825f6bc1b95b6cabbeef728abc",
+      "n_points": 13,
+      "M_min_Msun": 1.5753704783471232e-19,
+      "M_max_Msun": 2.49679394673659e-16,
+      "f_min": 1.2885217184405069e-08,
+      "f_max": 1.0227887271401448,
+      "header_comments": [
+        "#Limits from https://arxiv.org/abs/2406.11949",
+        "#Updated to match Erratum (limits from Fig. S4)"
+      ]
+    },
+    "Xrayevap.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Xrayevap.txt",
+      "bytes": 723,
+      "sha256": "f6fa52df341f1efe971a08e3e3acdcaca63047774275604884d70a2d255ae387",
+      "n_points": 8,
+      "M_min_Msun": 4.52507e-18,
+      "M_max_Msun": 2.51392e-16,
+      "f_min": 2.64679e-05,
+      "f_max": 0.925041,
+      "header_comments": [
+        "# Black and Blue lines from Fig. 4 of https://arxiv.org/abs/2404.17119.",
+        "# Columns 2 - 5 give f_PBH constraint for various assumptions",
+        "# M_PBH [Msun]     withDPL_fPs0_withSMM    woDPL_fPs0_withSMM    withDPL_fPs1_withSMM    woDPL_fPs1_withSMM"
+      ]
+    },
+    "Xrayevap-DeLaTorreLuque2024.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Xrayevap-DeLaTorreLuque2024.txt",
+      "bytes": 750,
+      "sha256": "e1f665b1ce24badf92e6fcd3f1a3a2947ac4a369341a93f9ed345b47d8cbc86c",
+      "n_points": 15,
+      "M_min_Msun": 1.590799724060942e-19,
+      "M_max_Msun": 2.4846561794323863e-16,
+      "f_min": 1.2007675032403602e-06,
+      "f_max": 1.0085457729205125,
+      "header_comments": [
+        "#Limits from https://arxiv.org/abs/2406.11949",
+        "#Updated to match Erratum (limits from Fig. S4)"
+      ]
+    },
+    "Comptel.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Comptel.txt",
+      "bytes": 3193,
+      "sha256": "62efb9bbaa1d3e42838a2a9ea77f38d79661e06c3ffe3c90f0ec98647fa631fa",
+      "n_points": 61,
+      "M_min_Msun": 5.030181086519115e-19,
+      "M_max_Msun": 5.030181086519114e-16,
+      "f_min": 1.385231220473794e-06,
+      "f_max": 2.85881668779183e+27,
+      "header_comments": [
+        "# PBH constraints from COMPTEL observations of the galactic center.",
+        "# From https://arxiv.org/abs/2010.04797.",
+        "# Columns: PBH mass [Msun], f_PBH"
+      ]
+    },
+    "AMS.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/AMS.txt",
+      "bytes": 7830,
+      "sha256": "797993a0ab6a8b8e8d258faecb1dbbe51e0500057d214ab4d7f8339e0245fbff",
+      "n_points": 150,
+      "M_min_Msun": 1.5890842513408945e-19,
+      "M_max_Msun": 1.2622544881957646e-17,
+      "f_min": 9.040119488942175e-11,
+      "f_max": 1.745994904613462,
+      "header_comments": [
+        "#Constraints from AMS-02, due to electron + positron production through evaporation.",
+        "#Solid black line in Fig. 2a of https://arxiv.org/abs/2403.04988",
+        "#Columns: M_PBH [Msun], f_PBH"
+      ]
+    },
+    "LyaEvap-Khan2025.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LyaEvap-Khan2025.txt",
+      "bytes": 790,
+      "sha256": "dad52522217280a798ef027e72e86835d031a167dc5b88182c70553b584316df",
+      "n_points": 20,
+      "M_min_Msun": 5.02765209e-19,
+      "M_max_Msun": 1.00553042e-16,
+      "f_min": 5.997862977439577e-08,
+      "f_max": 7.074682191110667,
+      "header_comments": [
+        "#Constraint from Figure 4 of arXiv:2503.15595 (red curve)"
+      ]
+    },
+    "OGLE-2019.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/OGLE-2019.txt",
+      "bytes": 822,
+      "sha256": "9144e3e957d76f2a953a48db842fb5d91ecf9506f4486b3116cb607e2145151c",
+      "n_points": 18,
+      "M_min_Msun": 2.585025623359679e-06,
+      "M_max_Msun": 0.34258301357054416,
+      "f_min": 0.025842680179625203,
+      "f_max": 1.0275817308573225,
+      "header_comments": [
+        "#Dashed lines from Fig. 7 of https://arxiv.org/pdf/1901.07120.pdf"
+      ]
+    },
+    "OGLE-highcadence.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/OGLE-highcadence.txt",
+      "bytes": 5601,
+      "sha256": "ff42f0655a1c74382621743d353378e45c80922a82032181d903d144d1225ad0",
+      "n_points": 101,
+      "M_min_Msun": 1e-09,
+      "M_max_Msun": 10.0,
+      "f_min": 0.0012562,
+      "f_max": 1.9726,
+      "header_comments": [
+        "#   Limits on planetary-mass primordial black holes from the OGLE high-cadence",
+        "#                        survey of the Magellanic Clouds",
+        "#",
+        "#      P. Mr\u00c3\u00b3z, A. Udalski, M.K. Szyma\u00c5\u201eski, I. Soszy\u00c5\u201eski, P. Pietrukowicz,",
+        "#  S. Koz\u00c5\u201aowski, R. Poleski, J. Skowron, K. Ulaczyk, M. Gromadzki, K. Rybicki,",
+        "#                      P. Iwanek, M. Wrona, and M.J. Mr\u00c3\u00b3z"
+      ]
+    },
+    "Microlensing-LongDuration.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Microlensing-LongDuration.txt",
+      "bytes": 1793,
+      "sha256": "e2ef8349f464ec8edcb1b4f740923b212ef7ca0031e8e3c6a8ab7e9c1c09e381",
+      "n_points": 46,
+      "M_min_Msun": 1.0636603436193761,
+      "M_max_Msun": 1772.8418316250693,
+      "f_min": 0.11392777001973697,
+      "f_max": 1.0,
+      "header_comments": [
+        "# Fig. 4 of https://arxiv.org/abs/2202.13819 (t_E> 100 days)"
+      ]
+    },
+    "Xraylensing-NICER.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/Xraylensing-NICER.txt",
+      "bytes": 14567,
+      "sha256": "e7e6f226cec3f2452dff7309d448ba61ae23f25baf88bf4af0b89a01ad4ee043",
+      "n_points": 400,
+      "M_min_Msun": 1.25725e-14,
+      "M_max_Msun": 5.02899e-12,
+      "f_min": 26.9788,
+      "f_max": 1183.94,
+      "header_comments": [
+        "# X-ray microlensing constraints from Fig. 1 of https://arxiv.org/abs/2405.20365 (NICER, 1.74d)",
+        "# Columns: M_PBH [Msun], f_PBH (Einasto Profile), f_PBH (NFW Profile)"
+      ]
+    },
+    "LIGO-unperturbed.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO-unperturbed.txt",
+      "bytes": 1732,
+      "sha256": "a9f0b01353bac016c9df19d6e4b0ce59a7456e0d013f1b0d625ce254e63fa19e",
+      "n_points": 42,
+      "M_min_Msun": 0.032232451428525107,
+      "M_max_Msun": 617.6420879279849,
+      "f_min": 0.00024824275737292157,
+      "f_max": 1.0628882509195436,
+      "header_comments": [
+        "# Grey dot-dashed line from Fig. 3 of https://arxiv.org/abs/1908.09752"
+      ]
+    },
+    "LIGO-perturbed.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO-perturbed.txt",
+      "bytes": 1511,
+      "sha256": "df4f118a8d870b1a63a84b9e47884df55c444d7a71cc1d795e64e611cbc1fa5f",
+      "n_points": 37,
+      "M_min_Msun": 0.7166305191544643,
+      "M_max_Msun": 508.43308970045626,
+      "f_min": 0.0005294047952927486,
+      "f_max": 1.068732538043474,
+      "header_comments": [
+        "# Solid red line from Fig. 3 of https://arxiv.org/abs/1908.09752"
+      ]
+    },
+    "LIGO-subsolar-O1-O2-O3.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO-subsolar-O1-O2-O3.txt",
+      "bytes": 2707,
+      "sha256": "dd1e0675c2eeb01247ec2d311f09f5c1afe8cc067b3f38a7fe5ee8e0ea15d9b5",
+      "n_points": 136,
+      "M_min_Msun": 0.1,
+      "M_max_Msun": 2.4261,
+      "f_min": 0.0019528,
+      "f_max": 0.057308,
+      "header_comments": [
+        "# Orange solid curve from Fig 3 left panel of https://arxiv.org/abs/2202.11024",
+        "# This result is from a direct search for GW from solar mass PBH merger in LIGO-Virgo-KAGRA O1+O2+O3 run",
+        "# data from https://github.com/gwastro/subsolar-O3-search",
+        "# PBHmass f_PBH"
+      ]
+    },
+    "LIGO-subsolar-O1-O2-O3-O4a.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO-subsolar-O1-O2-O3-O4a.txt",
+      "bytes": 288,
+      "sha256": "8e4400601b8e1ef5e52258e8155dd91268da6ea5378d9ed5b26d98b77b4aaf61",
+      "n_points": 7,
+      "M_min_Msun": 0.1149,
+      "M_max_Msun": 1.3784,
+      "f_min": 0.1678,
+      "f_max": 2.5536,
+      "header_comments": [
+        "# This is data from a direct search for GWs in the LIGO-Virgo-Kagra O1+O2+O3+O4a runs (arXiv:2602.12115)",
+        "# Data from https://github.com/gwastro/O4a_subsolar_search/",
+        "# M_pbh [Msun]\tf_pbh [%]"
+      ]
+    },
+    "LIGO-SGWB-O3.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO-SGWB-O3.txt",
+      "bytes": 944,
+      "sha256": "297906e1128de8195d81382880b5db365881a652d4ee31b4263f8da4808603b0",
+      "n_points": 30,
+      "M_min_Msun": 0.0031623,
+      "M_max_Msun": 501.19,
+      "f_min": 0.0055875,
+      "f_max": 2.0153,
+      "header_comments": [
+        "# Blue solid curve from Fig 3 left panel of https://arxiv.org/abs/2202.11024, extending to supersolas mass",
+        "# This result is from stochastic gravitational-wave background constraints for LIGO-Virgo-KAGRA O3 run",
+        "# data from https://github.com/gwastro/subsolar-O3-search",
+        "# PBHmass f_PBH"
+      ]
+    },
+    "LIGO-SGWB-O1-O2-O3.txt": {
+      "tier": "tier2_modern",
+      "url": "https://raw.githubusercontent.com/bradkav/PBHbounds/96bc0911292ca637a6c6a61029afe98a311595ad/bounds/LIGO-SGWB-O1-O2-O3.txt",
+      "bytes": 5525,
+      "sha256": "0819d52456e3e3203d4eacf2935bd3b39524a662369145a7a4d1014f3abd2093",
+      "n_points": 200,
+      "M_min_Msun": 0.100929,
+      "M_max_Msun": 1000.0,
+      "f_min": 0.006249098,
+      "f_max": 0.5781143,
+      "header_comments": [
+        "# Bounds from Figure 1 of https://arxiv.org/pdf/2412.18318 shown in red with Rclust=400.",
+        "# Columns: mass [Msun], fpbh_lim"
+      ]
+    }
+  }
+}

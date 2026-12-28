@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the paper, this archive and the underlying experimental data."
+title: 'Reproduction package for "When Monochromatic Recasting Fails for Primordial Black Holes: Multi-Bin Spectroscopy and Gravitational-Wave Searches"'
+type: software
+authors:
+  - family-names: Wang
+    given-names: Haoyu
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0005-9117-0842"
+version: "1.0.0"
+date-released: 2026-12-28
+doi: "10.5281/zenodo.25726866"
+url: "https://doi.org/10.5281/zenodo.25726866"
+repository-code: "https://github.com/NianSi-AI/pbh-recasting"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Primordial black holes
+  - Dark matter
+  - Hawking radiation
+  - Gravitational waves
+  - Microlensing
+  - INTEGRAL/SPI

@@ -1,0 +1,97 @@
+{
+  "created_utc": "2026-12-06T16:19:28Z",
+  "integral_spi": {
+    "citation": "J. Berteaud, F. Calore, J. Iguaz, P. D. Serpico, T. Siegert (2022), Phys. Rev. D 106, 023030 (arXiv:2202.07483); Zenodo record 6505275",
+    "files": {
+      "spec_0030-8000keV_NFW.fits.gz": {
+        "url": "https://zenodo.org/api/records/6505275/files/spec_0030-8000keV_NFW.fits.gz/content",
+        "bytes": 4094,
+        "sha256": "0a39d211697873e0c3eaef428e87a150ad25ef2d57ee0714cb96e79ec57ae5d2"
+      },
+      "spec_0030-8000keV_total.fits.gz": {
+        "url": "https://zenodo.org/api/records/6505275/files/spec_0030-8000keV_total.fits.gz/content",
+        "bytes": 4157,
+        "sha256": "5bf725389c9ea9cf45398fd5330c1b20a7fee482c9ed9084e6b6a2aa441f89d7"
+      },
+      "spectral_response_0030-8000keV.rmf.fits.gz": {
+        "url": "https://zenodo.org/api/records/6505275/files/spectral_response_0030-8000keV.rmf.fits.gz/content",
+        "bytes": 24487,
+        "sha256": "5895295994664c5e0f35b8ad17afd6d5ee67eaf6b6b2f6476fbe980f93cdf683"
+      }
+    },
+    "nfw_fits_columns": [
+      "CHANNEL",
+      "RATE",
+      "STAT_ERR",
+      "SYS_ERR",
+      "QUALITY",
+      "GROUPING",
+      "DFLUX",
+      "DFLUX_ERR"
+    ],
+    "n_energy_bins": 24,
+    "dflux_unit": "counts/(s.cm**2.keV)",
+    "rate_unit": "count/s/cm**2",
+    "parsed_csv": {
+      "filename": "spi_multibin_spectrum.csv",
+      "bytes": 2933,
+      "sha256": "cec411f3bb51165812328eb7186f680a23155c4d39ad7d255bfb20c795c4c0c0",
+      "E_range_keV": [
+        30.0,
+        8000.0
+      ],
+      "n_bins": 24
+    }
+  },
+  "ogle_20yr": {
+    "citation": "P. Mroz et al. (2024), Nature 632, 749 & ApJS 273, 4 (arXiv:2403.02398, arXiv:2403.02386)",
+    "upstream_base": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH",
+    "files": {
+      "ReadMe.txt": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/ReadMe.txt",
+        "bytes": 3083,
+        "sha256": "734ffbcc46350dbf1d218147f6633707ac39aa50c556a60ef556fc21eb45207b"
+      },
+      "limits.txt": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/limits.txt",
+        "bytes": 4674,
+        "sha256": "e575e2c5a9c4803f19cb73237c9535e07298c8ab16cb3a4e82bc346fd0378699"
+      },
+      "table1.txt": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/table1.txt",
+        "bytes": 14869,
+        "sha256": "66dca81a29c1d7d6921c12e510e76a7fd611f5cc9651792fcb2750aa23d4f095"
+      },
+      "table5.txt": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/table5.txt",
+        "bytes": 1482,
+        "sha256": "59fda59842ad1b55213bbb72afb2056ea032366f491cbc0e54ee4707b99eb36e"
+      },
+      "table8.txt": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/table8.txt",
+        "bytes": 472085,
+        "sha256": "f2abe8657fdead42e88b1b581f4cbfcaf584ef67ed08b324dc78a527d3ef5066"
+      },
+      "eff_o3_o4.tar.gz": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/eff_o3_o4.tar.gz",
+        "bytes": 6367,
+        "sha256": "e3ac246b8bab882ea8a6c8cfec53e7ebe5bcdb76882e061efb39364cade705a1"
+      },
+      "eff_o4.tar.gz": {
+        "url": "https://www.astrouw.edu.pl/ogle/ogle4/LMC_OPTICAL_DEPTH/eff_o4.tar.gz",
+        "bytes": 25862,
+        "sha256": "1fc395c12710af5e569c8869e19cbd0f07c3163c366499494d8d65fca10e5471"
+      }
+    },
+    "parsed_weighted_efficiency_csv": {
+      "filename": "ogle_20yr_weighted_efficiency.csv",
+      "bytes": 962,
+      "sha256": "e1ee7c4bc5f9ab14e206a4631a8c5ce0efe7229ca90e20a22c90eecf35a12e11",
+      "n_bins": 25,
+      "n_fields_O3_O4": 43,
+      "n_fields_O4": 195,
+      "n_fields_matched_table8": 6816
+    }
+  },
+  "hsc_m31_note": "Niikura et al. (2019, arXiv:1701.02151) & Smyth et al. (2020, arXiv:1910.01285) did not release a standalone machine-readable 2D (t_FWHM, mag) efficiency matrix; HSC.txt from bradkav/PBHbounds is frozen in data/pbhbounds_snapshot/HSC.txt with full provenance."
+}
